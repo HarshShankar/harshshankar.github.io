@@ -1,6 +1,8 @@
 # harsh rao · portfolio
 
-A single static page: `index.html`. No build step, no framework, no dependencies besides Google Fonts.
+Open `index.html` to preview the portfolio. The page includes all four avatar poses and runs without a build step.
+
+The visitor buttons switch between the crossed-arms PM pose, the strategy pose with glasses, the engineer at a laptop, and the greeting wave. Reusable transparent WebP copies are in `avatars/`. The portraits are also embedded in the HTML, so uploading `index.html` alone includes the avatar artwork.
 
 ## Ship it on GitHub Pages
 
@@ -16,8 +18,8 @@ At the top of the `<script>` near the bottom of `index.html`:
 
 ```js
 var CONFIG = {
-  linkedin: '',          // paste your LinkedIn URL here
-  resume: 'resume.pdf'   // file name of your résumé in the repo
+  linkedin: 'https://www.linkedin.com/in/harsh-shankar-rao/',
+  resume: 'resume.pdf'   // file in the repo, or a full link (e.g. Google Drive)
 };
 ```
 
