@@ -1,355 +1,581 @@
-<!DOCTYPE html><html color-mode="light" lang="en"><head>
-    <meta charset="utf-8">
-    <title>Harsh Shankar</title>
-    <script>
-      if (
-        localStorage.getItem("color-mode") === "dark" ||
-        (window.matchMedia("(prefers-color-scheme: dark)").matches &&
-          !localStorage.getItem("color-mode"))
-      ) {
-        document.documentElement.setAttribute("color-mode", "dark");
-      }
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
-  <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script></head>
-  
-  <body>
-    <div id="container">
-      <!-- Dark Mode Toggle  -->
-      <div class="color-mode-toggle">
-        <button class="color-mode-btn light--hidden" aria-label="Toggle light mode">
-          <svg class="icon-sun">
-            <use xlink:href="assets/svg/svg-defs.svg#sun"></use>
-          </svg>
-        </button>
-        <button class="color-mode-btn dark--hidden" aria-label="Toggle dark mode">
-          <svg class="icon-moon">
-            <use xlink:href="assets/svg/svg-defs.svg#moon"></use>
-          </svg>
-        </button>
-      </div>
-      <!-- 
-        Name Block
-        -->
-      <div id="name-block">Harsh Shankar</div>
-      <!-- 
-        Navigation Block
-        -->
-      <div id="nav-block">
-        <!-- Additional nav links go here -->
-        <span id="projects" class="nav-selected">
-          projects
-        </span>
-      
-          <span id="resumé">
-            <a href="https://drive.google.com/file/d/1kUxtsYlGH9Likg8wAyAFRJf9clB2kTLD/view?usp=sharing">
-              resumé
-            </a>
-          </span>
-        </div>
-      <!-- 
-        Profile Block
-        -->
-      <div id="pf-img-container">
-        <img id="pf-img-source" src="https://avatars0.githubusercontent.com/u/53857219?s=500&amp;v=4">
-        <img id="pf-img-shadow" src="https://avatars0.githubusercontent.com/u/53857219?s=500&amp;v=4">
-      </div>
-      <div id="pf-info-container">
-        <div id="pf-info-github">
-          <svg class="pf-info-icon icon-f">
-            <use xlink:href="assets/svg/svg-defs.svg#github"></use>
-          </svg>
-          <a href="https://github.com/HarshShankar">
-            <span>HarshShankar</span>
-          </a>
-        </div>
-      
-          <div id="pf-info-linkedin">
-            <svg class="pf-info-icon icon-f">
-              <use xlink:href="assets/svg/svg-defs.svg#linkedin"></use>
-            </svg>
-            <a href="linkedin.com/in/harsh-shankar-rao/">
-              <span>Harsh Shankar</span>
-            </a>
-          </div>
-        </div>
-      <!-- 
-        Repository Block
-        -->
-      <div id="repo-block">
-        <div id="repo-grid" class="grid" data-masonry="{ &quot;itemSelector&quot;: &quot;.grid-item&quot;, &quot;gutter&quot;: 20, &quot;horizontalOrder&quot;: true, &quot;columnWidth&quot;: 350, &quot;fitWidth&quot;: true }">
-          <!-- repository cards go here -->
-        
-          <div class="grid-item">
-            
-            <div class="repo-lang">
-              <span>JavaScript</span>
-            </div>
-          
-            <div class="repo-about">
-              <span class="repo-title">
-                
-            Nimbu
-          
-              </span>
-              <br>
-              <span class="repo-desc">🍋 Music bot for Discord that lets you stream or download audio. Features a command handler, queuing system and various playback commands.</span>
-            </div>
-            <div class="repo-stats">
-              <svg class="icon-star">
-                <use xlink:href="assets/svg/svg-defs.svg#star"></use>
-              </svg>
-              <span>4</span>
-              <svg class="icon-fork">
-                <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-              </svg>
-              <span>1</span>
-            </div>
-          </div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsh Rao — Product &amp; Strategy</title>
+<meta name="description" content="Harsh Rao: ex-Akamai software engineer and Carnegie Mellon Tepper MBA candidate. I ship infrastructure and make the case for it.">
+<meta property="og:title" content="Harsh Rao — Product &amp; Strategy">
+<meta property="og:description" content="Ex-Akamai engineer, CMU Tepper MBA '28. GPU launches, private networking, datacenter tools, and the strategy behind them.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F6F6F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Cpath d='M20 16v32M44 16v32M20 32h24' stroke='%23D7FF3A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F6F6F4} ::selection{background:#D7FF3A;color:#111}
+.root{--bg:#F6F6F4;--bg2:#E8EAEC;--ink:#111;--mut:#555;--card:#fff;--line:#E4E4E0;--chip:#D6D6D2;transition:background .6s,color .6s}
+.root.dark{--bg:#0C0C0D;--bg2:#141416;--ink:#F2F2F0;--mut:#9C9C9C;--card:#1A1A1C;--line:#1F1F22;--chip:#333}
+a{color:inherit;text-decoration:none} .ul:hover{text-decoration:underline}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.9)}} .pop{animation:pop .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes blinkEye{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}} .eyes{transform-box:fill-box;transform-origin:center;animation:blinkEye 4.5s infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(9deg)}} .wave{transform-box:fill-box;transform-origin:60% 100%;animation:wave 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}} .bob{animation:bob 3s ease-in-out infinite} .seg button:hover{border-color:var(--ink) !important}
+.debug *{outline:1px solid rgba(255,45,45,.5) !important}
+@keyframes draw{to{stroke-dashoffset:0}} @keyframes introOut{0%,78%{opacity:1}100%{opacity:0;visibility:hidden}}
+.intro{animation:introOut 3s ease forwards} .intro .ln{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.5s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes blink{50%{opacity:0}} .caret{animation:blink 1s steps(1) infinite}
+@keyframes rv{from{opacity:0;transform:translateY(48px)}} @keyframes bar{from{background-size:0% 100%}}
+@keyframes tilt{0%{transform:perspective(1100px) rotateY(32deg) scale(.88);opacity:.5}50%{transform:none;opacity:1}100%{transform:perspective(1100px) rotateY(-32deg) scale(.88);opacity:.5}}
+@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 70%} .bar{animation:bar linear both;animation-timeline:view();animation-range:entry 20% cover 45%} .tilt{animation:tilt linear both;animation-timeline:view(inline)}}
+.rail a:hover{opacity:1 !important} .pill:hover{opacity:.85}
+.hs{scrollbar-width:none;-ms-overflow-style:none}.hs::-webkit-scrollbar{display:none}
+.arrow{width:48px;height:48px;border-radius:50%;border:1px solid #444;background:transparent;color:#fff;font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,opacity .2s}.arrow:hover:not(:disabled){background:#fff;color:#111}.arrow:disabled{opacity:.3;cursor:default}
+.group{display:none}.group.on{display:contents}[hidden]{display:none !important}
+.story summary{list-style:none;cursor:pointer}.story summary::-webkit-details-marker{display:none}.story[open] .chev{transform:rotate(180deg)}.chev{display:inline-block;transition:transform .25s}
+.story dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px 18px;margin:22px 0 0;font-size:15px;line-height:1.55}.story dt{font:11px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--mut);padding-top:4px}.story dd{margin:0}
+#avatar svg{position:absolute;left:5%;bottom:-1.5%;width:90%;height:101.25%}
+.rail{mix-blend-mode:difference}
+@media (max-width: 1559px){.rail .lbl,.rail .hud{display:none !important}}
+@media (max-width: 640px){header nav{display:none !important}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}.intro{display:none !important}}
+@media (max-width: 960px){.rail{display:none !important} .stage{height:auto !important;display:flex;flex-direction:column;align-items:center;gap:16px;padding-bottom:40px} .stage .card,.stage #avatar{position:relative !important;left:auto !important;right:auto !important;top:auto !important;margin:0 !important;transform:none !important} .stage #avatar{width:min(400px,86vw) !important;height:min(400px,86vw) !important} .stage .cap{position:static !important;transform:none !important}}
+</style>
+</head>
+<body>
+<div class="root" id="root" style="font-family: 'Inter Tight', system-ui, sans-serif; color: var(--ink); background: var(--bg); min-height: 100vh">
 
-          
-          <div class="grid-item">
-            
-            <div class="repo-lang">
-              <span>Python</span>
-            </div>
-          
-            <div class="repo-about">
-              <span class="repo-title">
-                
-            1BM18CS032
-          
-              </span>
-              <br>
-              <span class="repo-desc"></span>
-            </div>
-            <div class="repo-stats">
-              <svg class="icon-star">
-                <use xlink:href="assets/svg/svg-defs.svg#star"></use>
-              </svg>
-              <span>0</span>
-              <svg class="icon-fork">
-                <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-              </svg>
-              <span>0</span>
-            </div>
-          </div>
+<div class="intro" id="intro" role="button" tabindex="0" aria-label="Skip intro" style="position: fixed; inset: 0; z-index: 200; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; cursor: pointer">
+<svg aria-hidden="true" width="300" height="300" viewBox="0 0 300 300" fill="none" stroke="currentColor">
+<circle class="ln" cx="150" cy="150" r="118" stroke-width="1" stroke-dasharray="2 5" style="opacity: .5"></circle>
+<path class="ln" d="M0 150H300M150 0V300M20 60H280M20 240H280" stroke-width=".8" style="opacity: .35"></path>
+<path class="ln" d="M96 40V260M204 40V260M96 150H204" stroke-width="3" style="animation-delay: .35s"></path>
+<path class="ln" d="M60 20L240 280M240 20L60 280" stroke-width=".8" style="opacity: .3; animation-delay: .15s"></path>
+</svg>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: var(--mut)">&gt; npm run portfolio<span class="caret">_</span></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--mut); opacity: .7">click to skip</div>
+</div>
 
-          
-          <div class="grid-item">
-            
-            <div class="repo-lang">
-              <span>HTML</span>
-            </div>
-          
-            <div class="repo-about">
-              <span class="repo-title">
-                
-            frontEndPL
-          
-              </span>
-              <br>
-              <span class="repo-desc">A front end website built using HTML,CSS,JS and basic PHP</span>
-            </div>
-            <div class="repo-stats">
-              <svg class="icon-star">
-                <use xlink:href="assets/svg/svg-defs.svg#star"></use>
-              </svg>
-              <span>0</span>
-              <svg class="icon-fork">
-                <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-              </svg>
-              <span>0</span>
-            </div>
-          </div>
+<nav class="rail" aria-label="Sections" style="position: fixed; left: 24px; top: 50%; transform: translateY(-50%); z-index: 50; display: flex; flex-direction: column; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .14em">
+<a href="#top" data-sec="top" aria-label="Top" style="display: flex; align-items: center; gap: 10px; color: #fff; opacity: .45; transition: opacity .3s"><span class="tick" style="height: 1px; width: 12px; background: currentColor; transition: width .3s"></span><span class="lbl">TOP</span></a><a href="#about" data-sec="about" aria-label="About" style="display: flex; align-items: center; gap: 10px; color: #fff; opacity: .45; transition: opacity .3s"><span class="tick" style="height: 1px; width: 12px; background: currentColor; transition: width .3s"></span><span class="lbl">ABOUT</span></a><a href="#work" data-sec="work" aria-label="Work" style="display: flex; align-items: center; gap: 10px; color: #fff; opacity: .45; transition: opacity .3s"><span class="tick" style="height: 1px; width: 12px; background: currentColor; transition: width .3s"></span><span class="lbl">WORK</span></a><a href="#builds" data-sec="builds" aria-label="Builds" style="display: flex; align-items: center; gap: 10px; color: #fff; opacity: .45; transition: opacity .3s"><span class="tick" style="height: 1px; width: 12px; background: currentColor; transition: width .3s"></span><span class="lbl">BUILDS</span></a><a href="#contact" data-sec="contact" aria-label="Contact" style="display: flex; align-items: center; gap: 10px; color: #fff; opacity: .45; transition: opacity .3s"><span class="tick" style="height: 1px; width: 12px; background: currentColor; transition: width .3s"></span><span class="lbl">CONTACT</span></a>
+<div class="hud" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.3); display: flex; flex-direction: column; gap: 4px; color: #fff; opacity: .6; letter-spacing: .06em; font-size: 9px">
+<span>x <span id="hx">0</span> · y <span id="hy">0</span></span><span>scroll <span id="hp">0</span>%</span><span><span id="hf">60</span> fps · <span id="hv">0×0</span></span>
+</div>
+</nav>
 
-          
-          <div class="grid-item">
-            
-            <div class="repo-lang">
-              <span>JavaScript</span>
-            </div>
-          
-            <div class="repo-about">
-              <span class="repo-title">
-                
-            hhh_react
-          
-              </span>
-              <br>
-              <span class="repo-desc"></span>
-            </div>
-            <div class="repo-stats">
-              <svg class="icon-star">
-                <use xlink:href="assets/svg/svg-defs.svg#star"></use>
-              </svg>
-              <span>0</span>
-              <svg class="icon-fork">
-                <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-              </svg>
-              <span>0</span>
-            </div>
-          </div>
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<a href="#top" id="logo" style="font-weight: 600; font-size: 15px">Harsh Rao</a>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<nav style="display: flex; gap: 2px; background: var(--card); border-radius: 99px; padding: 5px; box-shadow: 0 1px 3px rgba(0,0,0,.08); font-size: 14px; font-weight: 500">
+<a class="ul" href="#work" style="padding: 9px 16px">Work</a><a class="ul" href="#about" style="padding: 9px 16px">About</a><a class="ul" href="resume.pdf" data-link="resume" target="_blank" rel="noopener" style="padding: 9px 16px">Résumé ↗</a>
+</nav>
+<button type="button" id="lights" aria-label="Switch theme with an F1 start sequence" style="display: flex; align-items: center; gap: 10px; background: var(--card); color: var(--ink); border: 0; border-radius: 99px; padding: 12px 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); cursor: pointer; font: 500 13px 'Inter Tight', sans-serif; min-height: 44px">
+<span aria-hidden="true" style="display: flex; gap: 4px"><span class="lt" style="width: 9px; height: 9px; border-radius: 50%; background: var(--chip); transition: background .08s"></span><span class="lt" style="width: 9px; height: 9px; border-radius: 50%; background: var(--chip); transition: background .08s"></span><span class="lt" style="width: 9px; height: 9px; border-radius: 50%; background: var(--chip); transition: background .08s"></span><span class="lt" style="width: 9px; height: 9px; border-radius: 50%; background: var(--chip); transition: background .08s"></span><span class="lt" style="width: 9px; height: 9px; border-radius: 50%; background: var(--chip); transition: background .08s"></span></span><span id="lightsLabel">Lights out</span>
+</button>
+</div>
+</header>
 
-          
-          <div class="grid-item">
-            
-            <div class="repo-lang">
-              <span>JavaScript</span>
-            </div>
-          
-            <div class="repo-about">
-              <span class="repo-title">
-                
-            <svg class="icon-fork">
-                  <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-            </svg>
-            Nimbu
-          
-              </span>
-              <br>
-              <span class="repo-desc">🍋 Music bot for Discord that lets you stream or download audio. Features a command handler, queuing system and various playback commands.</span>
-            </div>
-            <div class="repo-stats">
-              <svg class="icon-star">
-                <use xlink:href="assets/svg/svg-defs.svg#star"></use>
-              </svg>
-              <span>0</span>
-              <svg class="icon-fork">
-                <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-              </svg>
-              <span>0</span>
-            </div>
-          </div>
+<section id="top" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 32px 40px 80px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<h1 style="margin: 0; font-size: clamp(42px, 5vw, 72px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 700">Harsh ships <span style="font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.01em">infrastructure</span> and makes the <span style="text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 8px; text-decoration-color: #D7FF3A">case</span> <span style="font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic">for it.</span></h1>
+<div style="margin-top: 32px; display: flex; flex-direction: column; gap: 12px; font-size: 17px; color: var(--mut)">
+<div style="display: flex; gap: 12px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg><span><b style="font-weight: 600; color: var(--ink)">MBA @ Carnegie Mellon Tepper</b> · Strategy &amp; AI for Business · '28</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span>4 years as a software engineer at Akamai, cloud &amp; AI infra</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><span aria-hidden="true" style="width: 18px; display: flex; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1DB954; box-shadow: 0 0 0 4px rgba(29,185,84,.2)"></span></span><span>Open to Summer 2027 product &amp; strategy roles</span></div>
+</div>
+<div style="margin-top: 44px">
+<div style="font: 11px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut)">EVERY PRODUCT STARTS WITH A USER. WHO ARE YOU?</div>
+<div class="seg" role="group" aria-label="Who's visiting" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px">
+<button type="button" data-mode="pm" aria-pressed="false" style="min-height: 44px; padding: 10px 18px; border-radius: 99px; border: 1px solid var(--chip); background: transparent; color: var(--ink); font: 500 14px 'Inter Tight', sans-serif; cursor: pointer; transition: background .2s, color .2s">Hiring a PM</button><button type="button" data-mode="strategy" aria-pressed="false" style="min-height: 44px; padding: 10px 18px; border-radius: 99px; border: 1px solid var(--chip); background: transparent; color: var(--ink); font: 500 14px 'Inter Tight', sans-serif; cursor: pointer; transition: background .2s, color .2s">Hiring for strategy</button><button type="button" data-mode="engineer" aria-pressed="false" style="min-height: 44px; padding: 10px 18px; border-radius: 99px; border: 1px solid var(--chip); background: transparent; color: var(--ink); font: 500 14px 'Inter Tight', sans-serif; cursor: pointer; transition: background .2s, color .2s">A fellow engineer</button><button type="button" data-mode="browsing" aria-pressed="false" style="min-height: 44px; padding: 10px 18px; border-radius: 99px; border: 1px solid var(--chip); background: transparent; color: var(--ink); font: 500 14px 'Inter Tight', sans-serif; cursor: pointer; transition: background .2s, color .2s">Just browsing</button>
+</div>
+</div>
+</div>
 
-          
-          <div class="grid-item">
-            
-            <div class="repo-lang">
-              <span>JavaScript</span>
-            </div>
-          
-            <div class="repo-about">
-              <span class="repo-title">
-                
-            <svg class="icon-fork">
-                  <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-            </svg>
-            hhh_react
-          
-              </span>
-              <br>
-              <span class="repo-desc"></span>
-            </div>
-            <div class="repo-stats">
-              <svg class="icon-star">
-                <use xlink:href="assets/svg/svg-defs.svg#star"></use>
-              </svg>
-              <span>0</span>
-              <svg class="icon-fork">
-                <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-              </svg>
-              <span>0</span>
-            </div>
-          </div>
+<div class="stage" style="flex: 1 1 480px; min-width: 0; position: relative; height: 620px">
 
-          
-          <div class="grid-item">
-            
-            <div class="repo-lang">
-              <span>HTML</span>
-            </div>
-          
-            <div class="repo-about">
-              <span class="repo-title">
-                
-            <svg class="icon-fork">
-                  <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-            </svg>
-            frontEndPL
-          
-              </span>
-              <br>
-              <span class="repo-desc">A front end website built using HTML,CSS,JS and basic PHP</span>
-            </div>
-            <div class="repo-stats">
-              <svg class="icon-star">
-                <use xlink:href="assets/svg/svg-defs.svg#star"></use>
-              </svg>
-              <span>0</span>
-              <svg class="icon-fork">
-                <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-              </svg>
-              <span>0</span>
-            </div>
-          </div>
+<div id="avatar" style="position: absolute; left: 50%; top: 170px; width: 400px; height: 400px; margin-left: -200px; border-radius: 50%; overflow: hidden; background: #D7FF3A; color: #111; transition: background .5s">
+<svg role="img" aria-label="Illustrated avatar of Harsh" viewBox="0 0 320 360" >
+<g stroke="currentColor" fill="none" style="opacity: .22">
+<path d="M0 146 H320 M160 0 V360" stroke-width="1"></path>
+<circle cx="160" cy="146" r="104" stroke-width="1" stroke-dasharray="2 5"></circle>
+<path d="M40 30 L280 270 M280 30 L40 270" stroke-width=".7"></path>
+</g>
+<path d="M136 196 L136 258 L184 258 L184 196 Z" fill="#94603F"></path>
+<path d="M136 222 L184 222 L184 244 Q160 254 136 244 Z" fill="#7E4F33"></path>
+<path d="M110 266 L136 256 Q160 270 184 256 L210 266 L210 360 L110 360 Z" fill="#EDEBE6"></path>
+<path d="M136 256 Q160 272 184 256" stroke="#D3CFC7" stroke-width="4" fill="none"></path>
+<path d="M18 360 C22 304 58 276 110 266 L138 258 L152 304 L146 360 Z" fill="#2E3238"></path>
+<path d="M302 360 C298 304 262 276 210 266 L182 258 L168 304 L174 360 Z" fill="#2E3238"></path>
+<path d="M138 258 L118 263 L134 292 L150 296 Z M182 258 L202 263 L186 292 L170 296 Z" fill="#3B4048"></path>
+<path d="M68 302 H104 V332 H68 Z M68 310 H104 M216 302 H252 V332 H216 Z M216 310 H252" stroke="#23272C" stroke-width="2" fill="none"></path>
+<path d="M110 134 C100 132 95 142 97 152 C99 162 106 168 112 166 Z" fill="#A36B49"></path>
+<path d="M210 134 C220 132 225 142 223 152 C221 162 214 168 208 166 Z" fill="#B57A55"></path>
+<path d="M110 120 C110 92 132 76 160 76 C188 76 210 92 210 120 L211 156 C211 180 200 204 184 216 L160 226 L136 216 C120 204 109 180 109 156 Z" fill="#B57A55"></path>
+<path d="M110 120 L109 156 C109 180 120 204 136 216 L146 220 C130 196 124 168 126 130 C126 112 132 100 142 92 C124 96 110 106 110 120 Z" fill="#9E6646" opacity=".7"></path>
+<path d="M190 96 C200 104 205 116 205 130" stroke="#C68B64" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"></path>
+<path d="M108 124 C106 96 118 72 146 64 C170 58 198 64 210 84 C216 96 214 112 212 124 L206 112 C200 100 188 94 172 94 L140 96 C126 98 116 108 112 124 Z" fill="#15110F"></path>
+<path d="M118 104 C122 82 146 66 176 66 C196 66 210 76 212 90 C200 84 186 84 170 88 C150 92 132 98 118 104 Z" fill="#221B17"></path>
+<path d="M138 76 Q156 70 174 74 M148 84 Q166 78 186 82 M128 92 Q140 86 154 86" stroke="#3A2F28" stroke-width="2" stroke-linecap="round" fill="none"></path>
+<path d="M108 122 L113 122 L114 154 L109 154 Z M212 122 L207 122 L206 154 L211 154 Z" fill="#3B312B"></path>
+<g data-av="browsN"><path d="M126 129 L140 123 L153 125 L153 129.5 L140 128.5 L127 133 Z M194 129 L180 123 L167 125 L167 129.5 L180 128.5 L193 133 Z" fill="#15110F"></path></g>
+<g data-av="browsT"><path d="M126 129 L140 123 L153 125 L153 129.5 L140 128.5 L127 133 Z M194 122 L180 116 L167 119 L167 123.5 L180 121.5 L193 126 Z" fill="#15110F"></path></g>
+<g class="eyes" data-av="eyesOpen">
+<path d="M131 141 Q140 135.5 149 141 Q140 145.5 131 141 Z M171 141 Q180 135.5 189 141 Q180 145.5 171 141 Z" fill="#F2ECE5"></path>
+<circle cx="140" cy="140.6" r="3.5" fill="#24160E"></circle><circle cx="180" cy="140.6" r="3.5" fill="#24160E"></circle>
+<path d="M130 141 Q140 134 150 140 M170 140 Q180 134 190 141" stroke="#15110F" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+</g>
+<g data-av="eyesShut"><path d="M131 142 Q140 146 149 142 M171 142 Q180 146 189 142" stroke="#15110F" stroke-width="2.6" stroke-linecap="round" fill="none"></path></g>
+<path d="M160 142 L154.5 166 Q159 171 166.5 168" stroke="#7E4F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+<path d="M109 140 L114 140 L114 154 C118 168 126 178 138 182 L182 182 C194 178 202 168 206 154 L206 140 L211 140 L211 160 C211 184 200 206 184 220 L160 234 L136 220 C120 206 109 184 109 160 Z" fill="#17120F"></path>
+<path d="M137 181 Q160 170 183 181 L179 185 Q160 179 141 185 Z" fill="#17120F"></path>
+<g data-av="smile"><path d="M145 192 Q160 203 175 192 Q160 196.5 145 192 Z" fill="#F4F1EC" stroke="#5B2E22" stroke-width="1.2" stroke-linejoin="round"></path></g>
+<g data-av="smirk"><path d="M147 195 Q163 199 175 191" stroke="#5B2E22" stroke-width="2.6" stroke-linecap="round" fill="none"></path></g>
+<g data-av="oh"><ellipse cx="160" cy="196" rx="6" ry="7.5" fill="#4A2219"></ellipse></g>
+<g data-av="sweat"><path d="M204 96 Q198 108 204 112 Q210 108 204 96 Z" fill="#8CC8FF"></path></g>
+<g data-av="pm">
+<path d="M56 334 Q160 306 266 326 L264 356 Q160 334 58 362 Z" fill="#262A2F"></path>
+<path d="M54 316 Q160 292 266 342 L258 364 Q160 320 50 342 Z" fill="#363B42"></path>
+<path d="M54 316 L50 342 M266 342 L258 364" stroke="#EDEBE6" stroke-width="3"></path>
+<ellipse cx="62" cy="336" rx="12" ry="10" fill="#A36B49"></ellipse>
+<ellipse cx="262" cy="330" rx="11" ry="9" fill="#B57A55"></ellipse>
+</g>
+<g data-av="strat">
+<path d="M127 139 L110 135 M193 139 L210 135" stroke="#111" stroke-width="2.5" stroke-linecap="round"></path>
+<rect x="126" y="132" width="28" height="18" rx="6" stroke="#111" stroke-width="2.6" fill="#fff" fill-opacity=".08"></rect>
+<rect x="166" y="132" width="28" height="18" rx="6" stroke="#111" stroke-width="2.6" fill="#fff" fill-opacity=".08"></rect>
+<path d="M154 139 Q160 135.5 166 139" stroke="#111" stroke-width="2.4" fill="none"></path>
+<path d="M180 238 Q222 270 238 362" stroke="#2E3238" stroke-width="30" stroke-linecap="round" fill="none"></path>
+<rect x="150" y="213" width="38" height="27" rx="12" fill="#B57A55"></rect>
+<path d="M160 217 V236 M169 217 V236 M178 217 V236" stroke="#94603F" stroke-width="1.6"></path>
+</g>
+<g data-av="eng">
+<path d="M118 258 Q160 292 202 258" stroke="#141414" stroke-width="8" stroke-linecap="round" fill="none"></path>
+<rect x="100" y="246" width="24" height="32" rx="10" fill="#1A1A1A"></rect><rect x="105" y="252" width="14" height="20" rx="6" fill="#333"></rect>
+<rect x="196" y="246" width="24" height="32" rx="10" fill="#1A1A1A"></rect><rect x="201" y="252" width="14" height="20" rx="6" fill="#333"></rect>
+<rect x="56" y="300" width="208" height="70" rx="10" fill="#1C1E22"></rect><rect x="56" y="300" width="208" height="4" rx="2" fill="#3A3D44"></rect>
+<rect x="134" y="322" width="52" height="24" rx="12" fill="#D7FF3A"></rect><text x="160" y="339" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="500" fill="#111">&lt;/&gt;</text>
+</g>
+<g data-av="wave">
+<g class="wave">
+<path d="M80 340 L60 236" stroke="#2E3238" stroke-width="30" stroke-linecap="round"></path>
+<rect x="41" y="184" width="8" height="24" rx="4" fill="#B57A55"></rect><rect x="50" y="178" width="8" height="28" rx="4" fill="#B57A55"></rect><rect x="59" y="179" width="8" height="27" rx="4" fill="#B57A55"></rect><rect x="68" y="186" width="8" height="22" rx="4" fill="#B57A55"></rect>
+<path d="M41 206 L76 206 L76 220 Q72 232 58 232 Q44 232 41 220 Z" fill="#B57A55"></path><rect x="72" y="204" width="8" height="18" rx="4" transform="rotate(35 76 213)" fill="#A36B49"></rect>
+</g>
+</g>
+</svg>
+</div>
 
-          
-          <div class="grid-item">
-            
-            <div class="repo-lang">
-              <span>Python</span>
-            </div>
-          
-            <div class="repo-about">
-              <span class="repo-title">
-                
-            1BM18CS032
-          
-              </span>
-              <br>
-              <span class="repo-desc"></span>
-            </div>
-            <div class="repo-stats">
-              <svg class="icon-star">
-                <use xlink:href="assets/svg/svg-defs.svg#star"></use>
-              </svg>
-              <span>0</span>
-              <svg class="icon-fork">
-                <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-              </svg>
-              <span>0</span>
-            </div>
-          </div>
+<div class="card" style="position: absolute; left: 52%; top: 36px; width: 268px; z-index: 5; background: var(--card); border-radius: 16px 16px 16px 4px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.12)">
+<div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut)">HARSH SAYS</div>
+<div style="margin-top: 6px; font-size: 15px; line-height: 1.45; font-weight: 500" id="say">Hiring a PM? Start with the GPU launch. 200% adoption, and I built the layer under it.</div>
+<a href="#work" id="cta" style="display: inline-block; margin-top: 10px; font: 12px 'JetBrains Mono', monospace; text-decoration: underline">see the launches ↓</a>
+</div>
 
-          
-          <div class="grid-item">
-            
-            <div class="repo-lang">
-              <span>Jupyter Notebook</span>
-            </div>
-          
-            <div class="repo-about">
-              <span class="repo-title">
-                
-            AI-ML
-          
-              </span>
-              <br>
-              <span class="repo-desc">Repo made for AI&amp;ML during my internship at Tequed Labs </span>
-            </div>
-            <div class="repo-stats">
-              <svg class="icon-star">
-                <use xlink:href="assets/svg/svg-defs.svg#star"></use>
-              </svg>
-              <span>0</span>
-              <svg class="icon-fork">
-                <use xlink:href="assets/svg/svg-defs.svg#fork"></use>
-              </svg>
-              <span>0</span>
-            </div>
-          </div>
+<div class="group on" data-group="pm">
+<div class="card pop" style="position: absolute; left: 0; top: 70px; width: 210px; z-index: 4; background: #0D1A12; color: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.2); transform: rotate(-3deg)"><div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #8FE08A">SHIPPED · GPU LAUNCH</div><div style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin-top: 4px">200%</div><div style="font-size: 13px; color: #B9CDBB">adoption vs. the prior offering</div></div>
+<div class="card pop" style="position: absolute; right: -28px; top: 210px; width: 200px; z-index: 4; background: var(--card); border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.12); transform: rotate(3deg); animation-delay: .08s"><div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut)">0→1 · LB × VPC</div><div style="font-size: 36px; font-weight: 700; letter-spacing: -0.03em; margin-top: 4px">35%</div><div style="font-size: 13px; color: var(--mut)">of 8,000+ load balancers, month one</div></div>
+<div class="card pop" style="position: absolute; left: 0; top: 460px; width: 200px; z-index: 4; background: var(--card); border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.12); transform: rotate(-2deg); animation-delay: .16s"><div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut)">PASSWORDLESS LINODES</div><div style="font-size: 36px; font-weight: 700; letter-spacing: -0.03em; margin-top: 4px">+25%</div><div style="font-size: 13px; color: var(--mut)">adoption, with a smaller attack surface</div></div>
+</div>
 
-          </div>
-      </div>
-    </div>
-    <!-- 
-      Scripts
-      -->
-    <script src="index.js"></script>
-  
+<div class="group" data-group="strategy">
+<div class="card pop" style="position: absolute; left: 0; top: 70px; width: 210px; z-index: 4; background: var(--card); border-radius: 16px; padding: 15px; box-shadow: 0 12px 32px rgba(0,0,0,.12); transform: rotate(-3deg)"><div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut)">CURRENTLY TEARING DOWN</div><div aria-hidden="true" style="margin-top: 10px; background: #F3ECE0; border-radius: 8px; padding: 12px; font: 10px 'JetBrains Mono', monospace; color: #444; display: flex; flex-direction: column; gap: 5px"><div style="text-align: center; letter-spacing: .2em; color: #B5301A">TOAST</div><div style="border-top: 1px dashed #bbb"></div><div style="display: flex; justify-content: space-between"><span>market</span><span>✓</span></div><div style="display: flex; justify-content: space-between"><span>moat</span><span>✓</span></div><div style="display: flex; justify-content: space-between"><span>next bet</span><span class="caret">…</span></div></div></div>
+<div class="card pop" style="position: absolute; right: -28px; top: 210px; width: 210px; z-index: 4; background: #141414; color: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.2); transform: rotate(3deg); animation-delay: .08s"><div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #D7FF3A">MARKET SIZING</div><svg aria-hidden="true" viewBox="0 0 200 70" style="width: 100%; margin-top: 8px" fill="none"><path d="M0 66 C60 64 90 56 120 40 S170 10 200 6" stroke="#D7FF3A" stroke-width="2.5"></path><path d="M0 66 C60 66 100 62 130 52 S175 32 200 28" stroke="#D7FF3A" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 4"></path></svg><div style="font-size: 13px; color: #cfcfcf; margin-top: 6px">GPU demand for AI coaching on Whoop</div></div>
+<div class="card pop" style="position: absolute; left: 0; top: 460px; width: 200px; z-index: 4; background: var(--card); border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.12); transform: rotate(-2deg); animation-delay: .16s"><div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut)">TEPPER MBA '28</div><div style="font-size: 15px; font-weight: 600; margin-top: 6px; line-height: 1.35">Strategy · AI for Business · Business Tech</div></div>
+</div>
 
-</body></html>
+<div class="group" data-group="engineer">
+<div class="card pop" style="position: absolute; left: 0; top: 70px; width: 240px; z-index: 4; background: #1E1E1E; color: #D4D4D4; border-radius: 12px; padding: 14px 16px; box-shadow: 0 12px 32px rgba(0,0,0,.25); transform: rotate(-3deg); font: 11px/1.7 'JetBrains Mono', monospace"><div style="color: #6A9955">// field tech portal, rack checks</div><div><span style="color: #C586C0">before</span>: 1 call per server</div><div><span style="color: #C586C0">after</span>: 1 batched call + polling</div><div><span style="color: #4EC9B0">speedup</span> = <span style="color: #B5CEA8">4×</span></div></div>
+<div class="card pop" style="position: absolute; right: -28px; top: 210px; width: 200px; z-index: 4; background: var(--card); border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.12); transform: rotate(3deg); animation-delay: .08s"><div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut)">FIELD TECH PORTAL</div><div style="font-size: 36px; font-weight: 700; letter-spacing: -0.03em; margin-top: 4px">+42%</div><div style="font-size: 13px; color: var(--mut)">technician productivity</div></div>
+<div class="card pop" style="position: absolute; left: 0; top: 460px; width: 210px; z-index: 4; background: var(--card); border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.12); transform: rotate(-2deg); animation-delay: .16s"><div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut)">SIDE BUILD · RAG</div><div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; font: 11px 'JetBrains Mono', monospace"><span style="border: 1px solid var(--chip); padding: 3px 7px">langchain</span><span style="border: 1px solid var(--chip); padding: 3px 7px">chromadb</span><span style="border: 1px solid var(--chip); padding: 3px 7px">llama 3.1</span></div></div>
+</div>
+
+<div class="group" data-group="browsing">
+<div class="card pop" style="position: absolute; left: 0; top: 70px; width: 230px; z-index: 4; background: var(--card); border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.12); transform: rotate(-3deg)"><div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut)">PITTSBURGH · ET</div><div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px"><span style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums" id="clock">--:--:--</span><span style="font-size: 12px; color: var(--mut)" id="ampm"></span></div><div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--chip); font-size: 12px; color: var(--mut)" id="status">Checking the calendar…</div></div>
+<div class="card pop" style="position: absolute; right: -28px; top: 210px; width: 200px; z-index: 4; background: #111; color: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.2); transform: rotate(3deg); animation-delay: .08s"><div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #F5D547">RACE LOG</div><div style="font-size: 26px; font-weight: 800; margin-top: 4px">HYROX</div><div style="font-size: 13px; color: #cfcfcf">Finisher · Bengaluru</div><div style="font-size: 12px; color: #9a9a9a; margin-top: 6px">Next: a US race, mid-MBA</div></div>
+<div class="card pop" style="position: absolute; left: 0; top: 460px; width: 220px; z-index: 4; background: var(--card); border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.12); transform: rotate(-2deg); animation-delay: .16s"><div style="font: 10px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut)">OFF THE CLOCK</div><div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; font-size: 12px"><span style="border: 1px solid var(--chip); border-radius: 99px; padding: 4px 10px">F1</span><span style="border: 1px solid var(--chip); border-radius: 99px; padding: 4px 10px">Ultimate Frisbee</span><span style="border: 1px solid var(--chip); border-radius: 99px; padding: 4px 10px">Architecture</span><span style="border: 1px solid var(--chip); border-radius: 99px; padding: 4px 10px">Hiking</span></div></div>
+</div>
+
+<div class="cap" style="position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); white-space: nowrap; font: 11px 'JetBrains Mono', monospace; color: var(--mut)">visitor.role = "<span id="role">pm</span>"</div>
+</div>
+</section>
+
+<section id="about" style="position: relative; overflow: hidden; background-color: var(--bg2); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 120px 120px; padding: 140px 40px; transition: background-color .6s">
+<div style="position: relative; max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 999 1 560px; min-width: 0">
+<div style="font: 12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut); margin-bottom: 28px">01 — ABOUT</div>
+<p style="margin: 0; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.72; font-weight: 700; letter-spacing: -0.01em"><span class="bar" style="background-image: linear-gradient(var(--ink), var(--ink)); background-repeat: no-repeat; background-size: 100% 100%; color: var(--bg); padding: 4px 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone">Four years shipping cloud and AI infra at Akamai.</span><br><span class="bar" style="background-image: linear-gradient(var(--ink), var(--ink)); background-repeat: no-repeat; background-size: 100% 100%; color: var(--bg); padding: 4px 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone">Now learning what's worth building, and why.</span></p>
+</div>
+<dl class="rv" style="flex: 1 1 260px; margin: 0; font: 12px 'JetBrains Mono', monospace; line-height: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; border-top: 1px solid var(--ink); padding-top: 18px">
+<dt style="color: var(--mut)">BASED</dt><dd style="margin: 0">Pittsburgh, PA</dd>
+<dt style="color: var(--mut)">BEFORE</dt><dd style="margin: 0">Akamai, Bengaluru</dd>
+<dt style="color: var(--mut)">FOCUS</dt><dd style="margin: 0">AI infra, cloud</dd>
+<dt style="color: var(--mut)">STACK</dt><dd style="margin: 0">React, Python</dd>
+<dt style="color: var(--mut)">GRAD</dt><dd style="margin: 0">May 2028</dd>
+</dl>
+</div>
+</section>
+
+<section id="work" style="max-width: 1240px; margin: 0 auto; padding: 130px 40px 40px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 72px; font: 12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--mut)"><span>02 — SELECTED WORK</span><span>03 CASE STUDIES</span></div>
+
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center; margin-bottom: 120px">
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: var(--mut)">AKAMAI · AI INFRA · LAUNCH</div>
+<h3 style="margin: 14px 0 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 600">GPU Instances,<br>zero to launch</h3>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: var(--mut)">Built the provisioning layer that let customers spin up GPU instances, standalone and as Kubernetes nodes, and helped shape the customer journey and pricing.</p>
+<div style="display: flex; align-items: baseline; gap: 12px; margin-top: 28px"><span style="font-size: 48px; font-weight: 600; letter-spacing: -0.03em">200%</span><span style="font-size: 14px; color: var(--mut)">adoption vs. prior offering</span></div>
+<details class="story"><summary class="pill" style="display: inline-flex; gap: 10px; align-items: center; margin-top: 24px; background: var(--ink); color: var(--bg); border-radius: 99px; padding: 12px 20px; font-size: 14px; font-weight: 500">Read the story <span class="chev" aria-hidden="true">↓</span></summary><dl><dt>PROBLEM</dt><dd>Akamai's compute lineup needed a GPU option for customers running AI workloads.</dd><dt>MY PART</dt><dd>Built the provisioning layer that lets customers spin up GPU instances, shipped both standalone and as GPU-enabled Kubernetes nodes. Had input on the customer journey and worked on the pricing change.</dd><dt>RESULT</dt><dd>Adoption came in 200% above the previous offering.</dd></dl></details>
+</div>
+<div style="flex: 1.7 1 520px; min-width: 0; aspect-ratio: 16 / 10; border-radius: 22px; background: #0D1A12; display: flex; align-items: center; justify-content: center; padding: 32px; box-sizing: border-box; overflow: hidden">
+<div aria-hidden="true" style="width: min(440px, 92%); background: #fff; color: #111; border-radius: 12px; padding: 20px; box-shadow: 0 30px 60px rgba(0,0,0,.4)">
+<div style="font-size: 15px; font-weight: 600">Create instance</div>
+<div style="display: flex; gap: 6px; margin-top: 14px; font-size: 12px"><span style="padding: 6px 12px; border-radius: 6px; background: #F1F1EF">Shared CPU</span><span style="padding: 6px 12px; border-radius: 6px; background: #F1F1EF">Dedicated</span><span style="padding: 6px 12px; border-radius: 6px; background: #0D1A12; color: #7CFF6B; font-weight: 600">GPU</span></div>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<div style="display: flex; justify-content: space-between; align-items: center; border: 2px solid #0D1A12; border-radius: 8px; padding: 10px 12px"><span style="display: flex; gap: 10px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; border: 4px solid #0D1A12; box-sizing: border-box"></span>GPU · 1 card</span><span style="font: 11px 'JetBrains Mono', monospace; color: #666">standalone</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #ddd; border-radius: 8px; padding: 10px 12px"><span style="display: flex; gap: 10px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #aaa; box-sizing: border-box"></span>GPU · multi-card</span><span style="font: 11px 'JetBrains Mono', monospace; color: #666">standalone</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #ddd; border-radius: 8px; padding: 10px 12px"><span style="display: flex; gap: 10px; align-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #aaa; box-sizing: border-box"></span>GPU node pool</span><span style="font: 11px 'JetBrains Mono', monospace; color: #666">kubernetes</span></div>
+</div>
+<div style="margin-top: 14px; background: #0D1A12; color: #fff; border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600">Create</div>
+</div>
+</div>
+</div>
+
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center; margin-bottom: 120px">
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: var(--mut)">AKAMAI · NETWORKING · 0→1</div>
+<h3 style="margin: 14px 0 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 600">Load Balancer<br>× VPC</h3>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: var(--mut)">Owned scope, acceptance criteria and UI decisions for private networking on load balancers. Spotted the integration gaps, partnered with UX on wireframes, drove the launch.</p>
+<div style="display: flex; align-items: baseline; gap: 12px; margin-top: 28px"><span style="font-size: 48px; font-weight: 600; letter-spacing: -0.03em">35%</span><span style="font-size: 14px; color: var(--mut)">of 8,000+ LBs in month one</span></div>
+<details class="story"><summary class="pill" style="display: inline-flex; gap: 10px; align-items: center; margin-top: 24px; background: var(--ink); color: var(--bg); border-radius: 99px; padding: 12px 20px; font-size: 14px; font-weight: 500">Read the story <span class="chev" aria-hidden="true">↓</span></summary><dl><dt>PROBLEM</dt><dd>Customers needed load balancers that could sit inside a private network for isolation and security.</dd><dt>MY PART</dt><dd>Owned scope, acceptance criteria and UI decisions. Flagged gaps in the integration, partnered with UX on wireframes and drove the launch.</dd><dt>RESULT</dt><dd>35% adoption across 8,000+ load balancers in the first month.</dd></dl></details>
+</div>
+<div style="flex: 1.7 1 520px; min-width: 0; aspect-ratio: 16 / 10; border-radius: 22px; background: #E7ECFF; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 14% 12%; border: 2px dashed #1F3BFF; border-radius: 18px">
+<span style="position: absolute; top: -10px; left: 22px; background: #E7ECFF; padding: 0 8px; font: 11px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #1F3BFF">PRIVATE VPC</span>
+<div style="position: absolute; left: 10%; top: 50%; transform: translateY(-50%); width: 92px; height: 92px; border-radius: 50%; background: #1F3BFF; color: #fff; display: flex; align-items: center; justify-content: center; font: 12px 'JetBrains Mono', monospace">LB</div>
+<div style="position: absolute; left: calc(10% + 92px); right: calc(12% + 64px); top: 50%; height: 2px; background: #1F3BFF"></div>
+<div style="position: absolute; left: calc(10% + 92px); right: calc(12% + 64px); top: 22%; height: 2px; background: #1F3BFF; opacity: .4"></div>
+<div style="position: absolute; left: calc(10% + 92px); right: calc(12% + 64px); bottom: 22%; height: 2px; background: #1F3BFF; opacity: .4"></div>
+<div style="position: absolute; right: 12%; top: 12%; width: 64px; height: 44px; border-radius: 8px; background: #fff; border: 2px solid #1F3BFF"></div>
+<div style="position: absolute; right: 12%; top: 50%; transform: translateY(-50%); width: 64px; height: 44px; border-radius: 8px; background: #fff; border: 2px solid #1F3BFF"></div>
+<div style="position: absolute; right: 12%; bottom: 12%; width: 64px; height: 44px; border-radius: 8px; background: #fff; border: 2px solid #1F3BFF"></div>
+</div>
+</div>
+</div>
+
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center; margin-bottom: 80px">
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; color: var(--mut)">AKAMAI · DATACENTER OPS · UX</div>
+<h3 style="margin: 14px 0 0; font-size: 34px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 600">Field Technician<br>Portal</h3>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: var(--mut)">Technicians in hot server rooms needed 10–12 clicks per task and waited 30s per rack check. Cut the clicks, cached what mattered, batched hardware calls with polling.</p>
+<div style="display: flex; align-items: baseline; gap: 12px; margin-top: 28px"><span style="font-size: 48px; font-weight: 600; letter-spacing: -0.03em">+42%</span><span style="font-size: 14px; color: var(--mut)">technician productivity</span></div>
+<details class="story"><summary class="pill" style="display: inline-flex; gap: 10px; align-items: center; margin-top: 24px; background: var(--ink); color: var(--bg); border-radius: 99px; padding: 12px 20px; font-size: 14px; font-weight: 500">Read the story <span class="chev" aria-hidden="true">↓</span></summary><dl><dt>PROBLEM</dt><dd>Technicians work fast in hot server rooms, but the old portal was slow: 10–12 clicks per action and about 30 seconds per hardware check.</dd><dt>MY PART</dt><dd>Initiated parts of the redesign: fewer clicks, caching where it mattered, and a hardware tool that batches calls with polling, which made checks 4× faster.</dd><dt>RESULT</dt><dd>Technician productivity improved by 42%.</dd></dl></details>
+</div>
+<div style="flex: 1.7 1 520px; min-width: 0; aspect-ratio: 16 / 10; border-radius: 22px; background: #FFEDE1; display: flex; align-items: center; justify-content: center; padding: 32px; box-sizing: border-box; overflow: hidden">
+<div aria-hidden="true" style="width: min(420px, 92%); background: #fff; color: #111; border-radius: 12px; padding: 20px; box-shadow: 0 24px 50px rgba(232,89,12,.18)">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 600">Rack R-12 · Hardware check</span><span style="font: 11px 'JetBrains Mono', monospace; color: #C2410C">BATCHED</span></div>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px; font: 12px 'JetBrains Mono', monospace">
+<div style="display: flex; justify-content: space-between; padding: 8px 10px; background: #F6F6F4; border-radius: 6px"><span>server-01</span><span style="color: #1A7F45">✓ pass</span></div>
+<div style="display: flex; justify-content: space-between; padding: 8px 10px; background: #F6F6F4; border-radius: 6px"><span>server-02</span><span style="color: #1A7F45">✓ pass</span></div>
+<div style="display: flex; justify-content: space-between; padding: 8px 10px; background: #F6F6F4; border-radius: 6px"><span>server-03</span><span style="color: #1A7F45">✓ pass</span></div>
+<div style="display: flex; justify-content: space-between; padding: 8px 10px; background: #F6F6F4; border-radius: 6px"><span>server-04</span><span style="color: #6b6b6b">polling<span class="caret">…</span></span></div>
+</div>
+<div style="margin-top: 14px; height: 6px; border-radius: 3px; background: #F1E3D9"><div style="width: 75%; height: 6px; border-radius: 3px; background: #E8590C"></div></div>
+<div style="margin-top: 10px; font-size: 12px; color: #555">One batched call instead of one per server · 4× faster</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="builds" style="background-color: #0A0A0A; background-image: linear-gradient(#171717 1px, transparent 1px), linear-gradient(90deg, #171717 1px, transparent 1px); background-size: 80px 80px; color: #fff; padding: 120px 0 100px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; font: 12px 'JetBrains Mono', monospace">
+<span style="letter-spacing: .14em; color: #9a9a9a">03 — SIDE BUILDS</span><span style="display: flex; gap: 10px"><button type="button" class="arrow" id="prev" aria-label="Previous project">←</button><button type="button" class="arrow" id="next" aria-label="Next project">→</button></span>
+</div>
+<div class="hs" id="track" style="margin-top: 48px; display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 20px max(40px, calc((100vw - 560px) / 2)) 28px">
+
+<article class="tilt" style="flex: 0 0 min(560px, 84vw); scroll-snap-align: center; color: #fff">
+<div style="aspect-ratio: 16 / 10; border-radius: 14px; background: #F3ECE0; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div aria-hidden="true" style="width: 46%; background: #fff; border-radius: 6px; padding: 20px 18px; box-shadow: 0 14px 30px rgba(0,0,0,.12); font: 12px 'JetBrains Mono', monospace; color: #333; transform: rotate(3deg); display: flex; flex-direction: column; gap: 8px">
+<div style="text-align: center; letter-spacing: .2em; color: #B5301A">TOAST</div><div style="border-top: 1px dashed #bbb"></div>
+<div style="display: flex; justify-content: space-between"><span>market size</span><span>✓</span></div><div style="display: flex; justify-content: space-between"><span>moat</span><span>✓</span></div><div style="display: flex; justify-content: space-between"><span>gaps</span><span>✓</span></div>
+<div style="border-top: 1px dashed #bbb"></div><div style="display: flex; justify-content: space-between; color: #B5301A"><span>NEXT BET</span><span>→</span></div>
+</div>
+</div>
+<div style="margin-top: 18px; font: 12px 'JetBrains Mono', monospace; color: #9a9a9a">2026 · PERSONAL · <span style="color: #F5D547">IN PROGRESS</span></div>
+<div style="margin-top: 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Toast Teardown</div>
+<div style="margin-top: 6px; font-size: 14px; color: #bdbdbd">What should a restaurant OS build next?</div>
+<div style="margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap; font: 11px 'JetBrains Mono', monospace"><span style="border: 1px solid #555; padding: 3px 8px">strategy</span><span style="border: 1px solid #555; padding: 3px 8px">sizing</span><span style="border: 1px solid #555; padding: 3px 8px">fintech</span></div>
+</article>
+
+<article class="tilt" style="flex: 0 0 min(560px, 84vw); scroll-snap-align: center; color: #fff">
+<div style="aspect-ratio: 16 / 10; border-radius: 14px; background: #141414; border: 1px solid #2a2a2a; display: flex; align-items: center; padding: 32px; box-sizing: border-box; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 400 180" style="width: 100%; height: auto" fill="none">
+<path d="M0 170 H400 M0 120 H400 M0 70 H400 M0 20 H400" stroke="#262626" stroke-width="1"></path>
+<path d="M0 168 C120 165 180 150 240 105 S340 28 400 18" stroke="#D7FF3A" stroke-width="3"></path>
+<path d="M0 168 C120 167 200 158 260 134 S350 84 400 72" stroke="#D7FF3A" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 6"></path>
+<circle cx="400" cy="18" r="5" fill="#D7FF3A"></circle>
+</svg>
+</div>
+<div style="margin-top: 18px; font: 12px 'JetBrains Mono', monospace; color: #9a9a9a">2026 · PERSONAL</div>
+<div style="margin-top: 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">GPU Demand Model</div>
+<div style="margin-top: 6px; font-size: 14px; color: #bdbdbd">How much compute does AI coaching on Whoop need?</div>
+<div style="margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap; font: 11px 'JetBrains Mono', monospace"><span style="border: 1px solid #555; padding: 3px 8px">market_sizing</span><span style="border: 1px solid #555; padding: 3px 8px">python</span><span style="border: 1px solid #555; padding: 3px 8px">ai_infra</span></div>
+</article>
+
+<article class="tilt" style="flex: 0 0 min(560px, 84vw); scroll-snap-align: center; color: #fff">
+<div style="aspect-ratio: 16 / 10; border-radius: 14px; background: #ECE6FF; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 32px; box-sizing: border-box; overflow: hidden">
+<div aria-hidden="true" style="align-self: flex-end; background: #4B2FC4; color: #fff; border-radius: 14px 14px 4px 14px; padding: 10px 14px; font-size: 14px">[ A real question you asked it ]</div>
+<div aria-hidden="true" style="display: flex; gap: 6px"><span style="background: #fff; border-radius: 6px; padding: 4px 8px; font: 11px 'JetBrains Mono', monospace; color: #4B2FC4">retrieved · chunk</span><span style="background: #fff; border-radius: 6px; padding: 4px 8px; font: 11px 'JetBrains Mono', monospace; color: #4B2FC4">retrieved · chunk</span></div>
+<div aria-hidden="true" style="background: #fff; border-radius: 14px 14px 14px 4px; padding: 10px 14px; font-size: 14px; max-width: 80%; color: #222">[ Its real answer, with the cited section ]</div>
+</div>
+<div style="margin-top: 18px; font: 12px 'JetBrains Mono', monospace; color: #9a9a9a">PERSONAL BUILD</div>
+<div style="margin-top: 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">India Tax Law RAG</div>
+<div style="margin-top: 6px; font-size: 14px; color: #bdbdbd">Built end to end to learn how RAG really works</div>
+<div style="margin-top: 14px; display: flex; gap: 6px; flex-wrap: wrap; font: 11px 'JetBrains Mono', monospace"><span style="border: 1px solid #555; padding: 3px 8px">langchain</span><span style="border: 1px solid #555; padding: 3px 8px">chromadb</span><span style="border: 1px solid #555; padding: 3px 8px">llama_3.1</span></div>
+</article>
+
+</div>
+</section>
+
+<footer id="contact" style="background: #0A0A0A; color: #fff; padding: 120px 40px 40px; border-top: 1px solid #1f1f1f">
+<div style="max-width: 1240px; margin: 0 auto; text-align: center">
+<div style="font: 12px 'JetBrains Mono', monospace; letter-spacing: .14em; color: #9a9a9a">04 — CONTACT</div>
+<h2 class="rv" style="margin: 24px 0 0; font-size: clamp(44px, 7vw, 104px); line-height: 1; letter-spacing: -0.04em; font-weight: 700">Let's build <span style="font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic">something</span><br>worth adopting.</h2>
+<div style="margin-top: 44px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+<a href="mailto:harshsh2@tepper.cmu.edu" style="color: #111; background: #fff; border-radius: 99px; padding: 12px 22px">harshsh2@tepper.cmu.edu ↗</a>
+<a href="#" data-link="linkedin" target="_blank" rel="noopener" style="border: 1px solid #444; border-radius: 99px; padding: 12px 22px">LinkedIn ↗</a>
+<a href="resume.pdf" data-link="resume" target="_blank" rel="noopener" style="border: 1px solid #444; border-radius: 99px; padding: 12px 22px">Résumé ↗</a>
+</div>
+<div style="margin-top: 110px; border-top: 1px solid #222; padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font: 12px 'JetBrains Mono', monospace; color: #8a8a8a">
+<span>© HARSH RAO 2026</span><span>PITTSBURGH, PA</span>
+</div>
+</div>
+</footer>
+
+<div role="status" id="toast" hidden style="position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 150; background: #111; color: #fff; border: 1px solid #333; border-radius: 99px; padding: 12px 20px; font: 12px 'JetBrains Mono', monospace; box-shadow: 0 12px 30px rgba(0,0,0,.3); max-width: 90vw; text-align: center"></div>
+
+</div>
+<script>
+(function () {
+  // ---- Edit these two lines, nothing else needs to change ----
+  var CONFIG = {
+    linkedin: '',            // e.g. 'https://www.linkedin.com/in/your-handle' (LinkedIn links stay hidden until this is set)
+    resume: 'resume.pdf'     // put your résumé next to index.html with this name (links hide if the file is missing)
+  };
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = $('#root');
+
+  // ---- links: never show a dead one ----
+  $$('[data-link="linkedin"]').forEach(function (a) {
+    if (CONFIG.linkedin) a.href = CONFIG.linkedin; else a.hidden = true;
+  });
+  var resumeLinks = $$('[data-link="resume"]');
+  resumeLinks.forEach(function (a) { a.href = CONFIG.resume; });
+  if (location.protocol.indexOf('http') === 0) {
+    fetch(CONFIG.resume, { method: 'HEAD' }).then(function (r) {
+      if (!r.ok) resumeLinks.forEach(function (a) { a.hidden = true; });
+    }).catch(function () {});
+  }
+
+  // ---- intro: once per visit, click or key to skip ----
+  var intro = $('#intro');
+  var seen = false;
+  try { seen = sessionStorage.getItem('hr-intro') === '1'; sessionStorage.setItem('hr-intro', '1'); } catch (e) {}
+  function killIntro() { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); }
+  if (seen) killIntro();
+  else if (intro) {
+    intro.addEventListener('click', killIntro);
+    intro.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') killIntro(); });
+    intro.addEventListener('animationend', function (e) { if (e.target === intro) killIntro(); });
+  }
+
+  // ---- toast + avatar expressions ----
+  var toast = $('#toast');
+  var toastT;
+  function flash(msg) {
+    clearTimeout(toastT);
+    toast.textContent = msg;
+    toast.hidden = false;
+    toastT = setTimeout(function () { toast.hidden = true; }, 3400);
+  }
+
+  var MODES = {
+    pm: { color: '#D7FF3A', line: '#111', say: 'Hiring a PM? Start with the GPU launch. 200% adoption, and I built the layer under it.', href: '#work', cta: 'see the launches ↓' },
+    strategy: { color: '#CFE0FF', line: '#111', say: 'Hiring for strategy or consulting? I size the market before I build anything.', href: '#builds', cta: 'see the teardowns ↓' },
+    engineer: { color: '#1D3A26', line: '#D7FF3A', say: 'Fellow engineer? Four years of React and Python. Also, check your console.', href: '#work', cta: 'see the portal rebuild ↓' },
+    browsing: { color: '#FFD9C7', line: '#111', say: 'Just browsing? Welcome. Try the lights up top, and time your reaction.', href: '#about', cta: 'meet me properly ↓' }
+  };
+  var mode = 'pm';
+  var expr = null;
+  var exprT;
+  var avatar = $('#avatar');
+
+  function paintAvatar() {
+    var mouth = expr === 'wow' ? 'oh' : expr === 'oops' ? 'smirk' : mode === 'strategy' ? 'smirk' : 'smile';
+    var on = {
+      pm: mode === 'pm', strat: mode === 'strategy', eng: mode === 'engineer', wave: mode === 'browsing',
+      browsN: mode !== 'strategy' && expr !== 'wow', browsT: mode === 'strategy' || expr === 'wow',
+      eyesOpen: expr !== 'oops', eyesShut: expr === 'oops', sweat: expr === 'oops',
+      smile: mouth === 'smile', smirk: mouth === 'smirk', oh: mouth === 'oh'
+    };
+    $$('[data-av]', avatar).forEach(function (g) { g.style.display = on[g.getAttribute('data-av')] ? 'inline' : 'none'; });
+  }
+  function express(e) {
+    clearTimeout(exprT);
+    expr = e; paintAvatar();
+    exprT = setTimeout(function () { expr = null; paintAvatar(); }, 2600);
+  }
+
+  // ---- "who are you?" ----
+  function setMode(k) {
+    mode = k; expr = null;
+    var m = MODES[k];
+    avatar.style.background = m.color;
+    avatar.style.color = m.line;
+    $('#say').textContent = m.say;
+    var cta = $('#cta'); cta.textContent = m.cta; cta.setAttribute('href', m.href);
+    $('#role').textContent = k;
+    $$('.group').forEach(function (g) { g.classList.toggle('on', g.getAttribute('data-group') === k); });
+    $$('[data-mode]').forEach(function (b) {
+      var sel = b.getAttribute('data-mode') === k;
+      b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      b.style.background = sel ? 'var(--ink)' : 'transparent';
+      b.style.color = sel ? 'var(--bg)' : 'var(--ink)';
+      b.style.borderColor = sel ? 'var(--ink)' : 'var(--chip)';
+    });
+    paintAvatar();
+  }
+  $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+  setMode('pm');
+
+  // ---- Pittsburgh clock + reply status ----
+  function tick() {
+    try {
+      var d = new Date();
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, weekday: 'short' }).formatToParts(d);
+      var g = function (k) { for (var i = 0; i < parts.length; i++) if (parts[i].type === k) return parts[i].value; return ''; };
+      $('#clock').textContent = g('hour') + ':' + g('minute') + ':' + g('second');
+      $('#ampm').textContent = g('dayPeriod').toUpperCase() === 'AM' ? 'A.M.' : 'P.M.';
+      var hr = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(d), 10);
+      var weekend = g('weekday') === 'Sat' || g('weekday') === 'Sun';
+      var s;
+      if (hr < 7) s = 'Probably asleep. Leave a note.';
+      else if (hr < 9) s = 'Coffee first, then the inbox.';
+      else if (hr < 18) s = weekend ? 'Probably out hiking or training.' : 'Between classes. Replies same day.';
+      else s = 'Evening prep. Good time to email.';
+      $('#status').textContent = s;
+    } catch (e) {}
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- section rail + HUD ----
+  var secs = ['top', 'about', 'work', 'builds', 'contact'];
+  var railLinks = $$('.rail [data-sec]');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var active = 'top';
+      secs.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) active = id; });
+      railLinks.forEach(function (a) {
+        var on = a.getAttribute('data-sec') === active;
+        a.style.opacity = on ? '1' : '.45';
+        a.querySelector('.tick').style.width = on ? '32px' : '12px';
+      });
+      var max = document.documentElement.scrollHeight - innerHeight;
+      $('#hp').textContent = max > 0 ? Math.round((scrollY / max) * 100) : 0;
+    });
+  }
+  function onResize() { $('#hv').textContent = innerWidth + '×' + innerHeight; }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onResize);
+  onScroll(); onResize();
+  var lastMove = 0;
+  addEventListener('pointermove', function (e) {
+    var n = performance.now(); if (n - lastMove < 80) return; lastMove = n;
+    $('#hx').textContent = Math.round(e.clientX); $('#hy').textContent = Math.round(e.clientY);
+  }, { passive: true });
+  var frames = 0, last = performance.now();
+  (function loop(t) {
+    frames++;
+    if (t - last >= 1000) { $('#hf').textContent = Math.round((frames * 1000) / (t - last)); frames = 0; last = t; }
+    requestAnimationFrame(loop);
+  })(last);
+
+  // ---- lights out: F1 start sequence that flips the theme ----
+  var btn = $('#lights'), label = $('#lightsLabel'), lamps = $$('.lt', btn);
+  var seq = null, timers = [], outAt = 0, dark = false;
+  function lamp(n) {
+    lamps.forEach(function (l, i) {
+      var on = i < n;
+      l.style.background = on ? '#E10600' : 'var(--chip)';
+      l.style.boxShadow = on ? '0 0 8px rgba(225,6,0,.8)' : 'none';
+    });
+  }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function setLabel() { label.textContent = seq === 'on' ? 'Wait for it…' : seq === 'out' ? 'React!' : (dark ? 'Lights on' : 'Lights out'); }
+  btn.addEventListener('click', function () {
+    if (seq === 'on') {
+      timers.forEach(clearTimeout); timers = []; seq = null; lamp(0); setLabel();
+      express('oops'); flash('Jump start. Drive-through penalty.');
+      return;
+    }
+    if (seq === 'out') {
+      var r = (performance.now() - outAt) / 1000;
+      seq = null; setLabel();
+      if (r < 0.3) express('wow');
+      flash('Reaction: ' + r.toFixed(3) + 's' + (r < 0.3 ? ' · pole position.' : ' · the theme beat you to it.'));
+      return;
+    }
+    seq = 'on'; setLabel();
+    for (var i = 1; i <= 5; i++) (function (n) { later(function () { lamp(n); }, n * 450); })(i);
+    var hold = 2550 + Math.random() * 2400;
+    later(function () {
+      outAt = performance.now(); seq = 'out'; lamp(0);
+      dark = !dark; root.classList.toggle('dark', dark);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0C0C0D' : '#F6F6F4');
+      setLabel();
+    }, hold);
+    later(function () {
+      if (seq === 'out') { seq = null; setLabel(); flash('Lights out and away we go. Next time, tap the instant they go out.'); }
+    }, hold + 1500);
+  });
+
+  // ---- click my name 5x: inspect mode ----
+  var clicks = 0, lastClick = 0;
+  $('#logo').addEventListener('click', function () {
+    var now = Date.now();
+    clicks = (now - lastClick < 1200 ? clicks : 0) + 1; lastClick = now;
+    if (clicks >= 5) {
+      clicks = 0;
+      var on = root.classList.toggle('debug');
+      flash(on ? 'Inspect mode on: every box, outlined. Five more clicks to exit.' : 'Inspect mode off. Back to pixels.');
+    }
+  });
+
+  // ---- side builds: arrow buttons instead of a scrollbar ----
+  var track = $('#track'), prev = $('#prev'), next = $('#next');
+  function step() { var c = track.querySelector('article'); return c ? c.getBoundingClientRect().width + 28 : 400; }
+  function arrows() {
+    prev.disabled = track.scrollLeft < 8;
+    next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+  }
+  prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+  track.addEventListener('scroll', arrows, { passive: true });
+  addEventListener('resize', arrows);
+  arrows();
+
+  // ---- for the curious ----
+  try {
+    console.log('%cHey, fellow dev.', 'font: 700 18px sans-serif');
+    console.log('You opened the console, so we should probably talk: harshsh2@tepper.cmu.edu\nHint: click my name five times. Then try the lights.\n— Harsh');
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
