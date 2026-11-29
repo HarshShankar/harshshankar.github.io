@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toast Teardown · Harsh Rao</title>
+  <meta name="description"
+    content="Toast no longer has an edge with small restaurants. Where it still wins, the bets it hasn't won yet, and what I'd build next.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://harshshankar.github.io/toast.html">
+  <meta property="og:title" content="Toast Teardown: where a $2.5B restaurant platform still wins">
+  <meta property="og:description"
+    content="Toast no longer has an edge with small restaurants. Where it still wins, the two bets it hasn't won yet, and what I'd build next.">
+  <meta property="og:image" content="https://harshshankar.github.io/og-toast.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Cpath d='M20 16v32M44 16v32M20 32h24' stroke='%23D7FF3A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="case.css">
+  <style>
+    .tldr {
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      font-size: 17px;
+      line-height: 1.6
+    }
+
+    /* slides */
+    .slide {
+      width: 100%;
+      aspect-ratio: 4/5;
+      margin: 0;
+      container-type: inline-size;
+      border-radius: 14px;
+      font-family: 'Inter Tight', sans-serif;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .10);
+      overflow: hidden
+    }
+
+    .si {
+      height: 100%;
+      box-sizing: border-box;
+      padding: 7cqw 8.9cqw 8.1cqw;
+      display: flex;
+      flex-direction: column
+    }
+
+    .sk {
+      display: flex;
+      justify-content: space-between;
+      font-size: 2.22cqw;
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .sh {
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: 0
+    }
+
+    .sfill {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .sbig {
+      font-weight: 600;
+      font-size: 13.33cqw;
+      line-height: 1;
+      letter-spacing: -.04em
+    }
+
+    .sbody {
+      font-size: 3.7cqw;
+      line-height: 1.38
+    }
+
+    .srule {
+      border-top: .19cqw solid #ECE8E4
+    }
+
+    .crow {
+      padding: 2.4cqw 0;
+      border-bottom: .19cqw solid #ECE8E4
+    }
+
+    /* story: slide pinned left, detail right */
+    .story {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 32px
+    }
+
+    .ch {
+      scroll-margin-top: 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+      gap: 64px;
+      padding: 72px 0;
+      border-top: 1px solid #E1E1DC
+    }
+
+    .ch:first-child {
+      border-top: 0
+    }
+
+    .pin {
+      position: sticky;
+      top: 88px
+    }
+
+    .chd {
+      max-width: 640px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #2b2b2b;
+      min-height: 520px
+    }
+
+    .cht {
+      margin: 10px 0 0;
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.12;
+      letter-spacing: -.025em;
+      color: #111
+    }
+
+    .take {
+      font-size: 20px;
+      line-height: 1.5;
+      color: #111;
+      font-weight: 500;
+      margin: 18px 0 0
+    }
+
+    .chd p {
+      margin: 16px 0 0
+    }
+
+    .chd ul,
+    .chd ol {
+      margin: 16px 0 0;
+      padding-left: 20px
+    }
+
+    .chd li+li {
+      margin-top: 8px
+    }
+
+    .chd a {
+      color: #111;
+      text-underline-offset: 3px
+    }
+
+    .chd table.t {
+      margin-top: 20px
+    }
+
+    .bcards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 16px;
+      margin-top: 22px
+    }
+
+    .bcard {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 22px;
+      font-size: 15px;
+      line-height: 1.6
+    }
+
+    .bcard h4 {
+      margin: 8px 0 0;
+      font-size: 21px;
+      letter-spacing: -.01em
+    }
+
+    .bcard p {
+      margin: 10px 0 0
+    }
+
+    .ask {
+      margin-top: 26px;
+      background: #FF4C00;
+      color: #1C1C1C;
+      border-radius: 16px;
+      padding: 20px 22px;
+      font-size: 17px;
+      line-height: 1.5
+    }
+
+    .ask a {
+      color: #1C1C1C
+    }
+
+    /* jump bar */
+    .jump {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 246, 244, .92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #E1E1DC
+    }
+
+    .jump .in {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 32px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none
+    }
+
+    .jump .in::-webkit-scrollbar {
+      display: none
+    }
+
+    .jump a {
+      flex: 0 0 auto;
+      font: 12px 'JetBrains Mono', monospace;
+      letter-spacing: .04em;
+      text-decoration: none;
+      color: #555;
+      padding: 9px 10px;
+      border-radius: 99px;
+      min-height: 24px
+    }
+
+    .jump a.on {
+      background: #111;
+      color: #F6F6F4
+    }
+
+    .jump a:hover {
+      color: #111
+    }
+
+    .jump a.on:hover {
+      color: #F6F6F4
+    }
+
+    /* sources + author */
+    #sources {
+      scroll-margin-top: 60px
+    }
+
+    details.deep {
+      border-top: 1px solid #E1E1DC;
+      border-bottom: 1px solid #E1E1DC
+    }
+
+    details.deep summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 0;
+      min-height: 44px
+    }
+
+    details.deep summary::-webkit-details-marker {
+      display: none
+    }
+
+    .dt {
+      display: block;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+      margin-top: 6px
+    }
+
+    .chev {
+      font-size: 26px;
+      font-weight: 300;
+      transition: transform .25s
+    }
+
+    details[open] .chev {
+      transform: rotate(45deg)
+    }
+
+    .deepb {
+      padding: 0 0 30px;
+      overflow-x: auto
+    }
+
+    .deepb table.t {
+      font-size: 14px;
+      min-width: 560px
+    }
+
+    .deepb td:first-child {
+      white-space: nowrap;
+      color: #555
+    }
+
+    .deepb a {
+      color: #111;
+      text-underline-offset: 3px
+    }
+
+    .author {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-top: 40px
+    }
+
+    .mono-av {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #D7FF3A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 22px;
+      flex-shrink: 0
+    }
+
+    .author p {
+      margin: 2px 0 0;
+      font-size: 14px;
+      color: #555
+    }
+
+    .author a {
+      color: #111
+    }
+
+    @media (max-width: 900px) {
+      .ch {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 48px 0
+      }
+
+      .pin {
+        position: static;
+        max-width: 420px
+      }
+
+      .chd {
+        min-height: 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="top"><a href="index.html">← Harsh Rao · Portfolio</a><a href="mailto:harshsh2@tepper.cmu.edu">Email
+        me ↗</a></header>
+  </div>
+  <main>
+    <div class="wrap" style="padding-top:40px">
+      <div class="label">Product teardown · 2026</div>
+      <h1>Toast Teardown</h1>
+      <p class="sub">Where a $2.5B restaurant platform still has an edge, and what it should build next.</p>
+      <div class="meta">
+        <div><span class="label">Type</span>Personal teardown</div>
+        <div><span class="label">Sources</span>38 filings, calls, launches and reviews</div>
+        <div><span class="label">Checked</span>November 2026</div>
+        <div><span class="label">Output</span>Two builds and one confirmed prediction</div>
+      </div>
+    </div>
+    <div class="narrow" style="margin-top:48px">
+      <div class="tldr"><b>In short:</b> Toast no longer has a structural edge with small restaurants, where Square and
+        Clover have caught up. Its future rides on two bets it hasn't won yet: <b>big chains</b> that are only starting
+        to switch, and <b>AI agents</b> that rivals are starting to give away for free. I'd build two things rivals
+        can't copy: pooled purchasing and shared learning.</div>
+      <div class="stats" style="margin-top:16px">
+        <div class="stat"><strong>189K</strong><span>restaurant locations on Toast</span></div>
+        <div class="stat"><strong>$2.5B</strong><span>ARR, growing 24% a year</span></div>
+        <div class="stat"><strong>41%</strong><span>fewer overtime hours, the prediction that landed</span></div>
+      </div>
+    </div>
+
+    <nav class="jump" aria-label="Chapters" style="margin-top:56px">
+      <div class="in" id="jump">
+        <a href="#question">The question</a><a href="#what-toast-does">What Toast does</a><a href="#business">The
+          business</a><a href="#moat">The moat</a><a href="#found">What I found</a><a href="#edge">The real edge</a><a
+          href="#thesis">The thesis</a><a href="#bet-chains">Bet one</a><a href="#bet-ai">Bet two</a><a
+          href="#builds">What I'd build</a><a href="#watch">What to watch</a><a href="#sources">Sources</a>
+      </div>
+    </nav>
+
+    <div class="story" id="full">
+      <section class="ch" id="question">
+        <div class="chs">
+          <div class="pin">
+            <figure class="slide" style="background:#FF4C00;color:#1C1C1C" aria-label="Slide 1 of 10">
+              <div class="si" style="">
+                <div class="sk mono" style="color:#1C1C1C"><span>Product teardown</span><span>01 / 10</span></div>
+                <div style="border-top:0.28cqw dashed #1C1C1C;opacity:.35;margin-top:2.96cqw"></div>
+                <div class="sfill" style="gap:4.44cqw">
+                  <div class="mono" style="font-size:2.59cqw;letter-spacing:.08em;text-transform:uppercase">Toast · Q3
+                    2026</div>
+                  <div class="sh" style="font-size:9.63cqw;line-height:1;letter-spacing:-.035em;margin:0">Toast no
+                    longer has an edge with <span style="color:#fff">small restaurants.</span></div>
+                  <p style="margin:0;font-size:3.70cqw;line-height:1.4">So what's next for a $2.5B restaurant software
+                    company? Here's what the filings, earnings calls and rival launches say.</p>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:2.78cqw;font-weight:600"><span>Harsh
+                    Rao</span><span>Swipe →</span></div>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="chd">
+          <div class="label">01 · The question</div>
+          <h3 class="cht">Where does Toast still win?</h3>
+
+          <p class="take">Toast runs software and payments for about 189,000 restaurant locations. Square and Clover now
+            match most of its features. So where does it still win, and what should it build next?</p>
+          <p>I wanted an answer grounded in evidence, not opinion. So I worked from Toast's SEC filings and earnings
+            calls, rival launches from Square and Clover, customer reviews, and Toast's public status page. Every number
+            here ties to one of <a href="#sources">38 sources</a>, with the month I checked it.</p>
+        </div>
+      </section>
+      <section class="ch" id="what-toast-does">
+        <div class="chs">
+          <div class="pin">
+            <figure class="slide" style="background:#fff;color:#1C1C1C" aria-label="Context card: what Toast does">
+              <div class="si" style="border-top:1.11cqw solid #FF4C00">
+                <div class="sk mono" style="color:#666360"><span>What Toast does</span><span>Context</span></div>
+                <div style="border-top:0.28cqw dashed #E2DDD8;margin-top:2.96cqw"></div>
+                <h2 class="sh" style="font-size:7.78cqw;margin-top:5.19cqw">One system that runs a <span
+                    style="color:#FF4C00">restaurant.</span></h2>
+                <div class="sfill" style="gap:2.78cqw">
+                  <div style="display:flex;flex-wrap:wrap;gap:1.48cqw"><span
+                      style="border:0.19cqw solid #E2DDD8;border-radius:3.70cqw;padding:1.67cqw 2.59cqw;font-size:3.33cqw;background:#fff">Point
+                      of sale</span><span
+                      style="border:0.19cqw solid #E2DDD8;border-radius:3.70cqw;padding:1.67cqw 2.59cqw;font-size:3.33cqw;background:#fff">Payments</span><span
+                      style="border:0.19cqw solid #E2DDD8;border-radius:3.70cqw;padding:1.67cqw 2.59cqw;font-size:3.33cqw;background:#fff">Kitchen
+                      screens</span><span
+                      style="border:0.19cqw solid #E2DDD8;border-radius:3.70cqw;padding:1.67cqw 2.59cqw;font-size:3.33cqw;background:#fff">Online
+                      ordering</span><span
+                      style="border:0.19cqw solid #E2DDD8;border-radius:3.70cqw;padding:1.67cqw 2.59cqw;font-size:3.33cqw;background:#fff">Payroll
+                      &amp; scheduling</span><span
+                      style="border:0.19cqw solid #E2DDD8;border-radius:3.70cqw;padding:1.67cqw 2.59cqw;font-size:3.33cqw;background:#fff">Marketing
+                      &amp; loyalty</span><span
+                      style="border:0.19cqw solid #E2DDD8;border-radius:3.70cqw;padding:1.67cqw 2.59cqw;font-size:3.33cqw;background:#fff">Loans</span><span
+                      style="border:0.19cqw solid #E2DDD8;border-radius:3.70cqw;padding:1.67cqw 2.59cqw;font-size:3.33cqw;background:#fff">Toast
+                      IQ (AI)</span></div>
+                  <div
+                    style="background:#F7F4F1;border-radius:2.22cqw;padding:3.15cqw 3.52cqw;font-size:3.33cqw;line-height:1.4;color:#3D3D3D">
+                    It makes money from software subscriptions and a small cut of every card payment.</div>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="chd">
+          <div class="label">Context · What Toast does</div>
+          <h3 class="cht">One system that runs a restaurant</h3>
+
+          <p class="take">Toast sells restaurants a single cloud system for taking orders, getting paid and running the
+            business behind the counter.</p>
+          <p>It started in 2013 as a point-of-sale system built only for restaurants, with its own payment processing
+            from day one. Since then it has added the rest of the restaurant around it:</p>
+          <ul>
+            <li><b>Front of house:</b> handheld ordering at the table, online ordering, and order-and-pay from a phone.
+            </li>
+            <li><b>Back of house:</b> kitchen screens, invoices and food costs, scheduling, and payroll.</li>
+            <li><b>Growth:</b> marketing, loyalty, reservations, and loans repaid from daily card sales.</li>
+            <li><b>AI:</b> Toast IQ, an assistant that answers questions from the restaurant's own data, and agents that
+              run marketing and staff schedules.</li>
+          </ul>
+          <p><b>Who uses it:</b> about 189,000 locations, from food trucks and cafes to national chains like Applebee's,
+            mostly in the US, plus the UK, Ireland, Canada and Australia.</p>
+          <p><b>How it makes money:</b> a monthly software subscription, a small cut of every card payment it processes,
+            and hardware it sells at a loss to get into the restaurant.</p>
+        </div>
+      </section>
+      <section class="ch" id="business">
+        <div class="chs">
+          <div class="pin">
+            <figure class="slide" style="background:#fff;color:#1C1C1C" aria-label="Slide 2 of 10">
+              <div class="si" style="border-top: 1.11cqw solid #FF4C00;">
+                <div class="sk mono" style="color:#666360"><span>The scale</span><span>02 / 10</span></div>
+                <div style="border-top:0.28cqw dashed #E2DDD8;opacity:1;margin-top:2.96cqw"></div>
+                <h2 class="sh" style="font-size:7.78cqw;margin-top:5.93cqw">Toast is big and still growing fast.</h2>
+                <div class="sfill" style="gap:3.33cqw">
+                  <div>
+                    <div class="sbig" style="color:#FF4C00">189K</div>
+                    <div class="sbody" style="color:#3D3D3D">restaurant locations, up 21% in a year</div>
+                  </div>
+                  <div class="srule"></div>
+                  <div>
+                    <div class="sbig" style="color:#FF4C00">$2.5B</div>
+                    <div class="sbody" style="color:#3D3D3D">annual recurring revenue, up 24%</div>
+                  </div>
+                  <div class="srule"></div>
+                  <div>
+                    <div class="sbig" style="color:#FF4C00">$61.8B</div>
+                    <div class="sbody" style="color:#3D3D3D">in payments processed in one quarter, up 20%</div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="chd">
+          <div class="label">02 · The business</div>
+          <h3 class="cht">Big, growing, and shifting toward software</h3>
+
+          <p class="take">Payments bring in most of Toast's revenue, but software is now the faster-growing,
+            higher-margin half.</p>
+          <table class="t">
+            <thead>
+              <tr>
+                <th>Q3 2026</th>
+                <th>REVENUE</th>
+                <th>GROSS PROFIT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fintech (payments, lending)</td>
+                <td>$1,619M</td>
+                <td>$380M</td>
+              </tr>
+              <tr>
+                <td>Subscriptions (software)</td>
+                <td>$317M</td>
+                <td>$250M</td>
+              </tr>
+              <tr>
+                <td>Hardware and services</td>
+                <td>$45M</td>
+                <td>−$85M</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><b>Scale:</b> $2.5B in ARR, $7.15B in revenue over the last 12 months, $61.8B in payments in one
+              quarter.</li>
+            <li><b>Take rate:</b> about 61 basis points of every dollar processed (payments alone, about 50).</li>
+            <li><b>The shift:</b> subscription ARR ($1.28B, +28%) has overtaken payments ARR ($1.22B, +21%).</li>
+            <li><b>Cost to win a location:</b> roughly $20,100 in Q3, up from about $17,500 a quarter earlier.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="ch" id="moat">
+        <div class="chs">
+          <div class="pin">
+            <figure class="slide" style="background:#fff;color:#1C1C1C" aria-label="Slide 3 of 10">
+              <div class="si" style="border-top: 1.11cqw solid #FF4C00;">
+                <div class="sk mono" style="color:#666360"><span>The starting guess</span><span>03 / 10</span></div>
+                <div style="border-top:0.28cqw dashed #E2DDD8;opacity:1;margin-top:2.96cqw"></div>
+                <div class="sfill" style="gap:5.19cqw">
+                  <h2 class="sh" style="font-size:8.15cqw;margin:0">I assumed the moat was the <span
+                      style="color:#FF4C00">restaurant focus.</span></h2>
+                  <p class="sbody" style="margin:0;color:#3D3D3D;font-size:3.89cqw">Toast only builds for restaurants.
+                    Kitchen screens, table maps, tips, payroll. It went deep where general checkout tools stayed
+                    shallow.</p>
+                  <div
+                    style="background:#1C1C1C;color:#fff;border-radius:2.22cqw;padding:4.07cqw 4.44cqw;font-size:4.07cqw;font-weight:500;line-height:1.25">
+                    That used to be true. I wanted to see if it still is.</div>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="chd">
+          <div class="label">03 · The starting guess</div>
+          <h3 class="cht">Testing the moat</h3>
+
+          <p class="take">I assumed restaurant focus was the moat. Only one source of advantage clearly holds, and it
+            isn't that.</p>
+          <ul>
+            <li><b>Holds: beating legacy vendors.</b> NCR Aloha and Oracle MICROS earn from on-premise licenses,
+              hardware and service contracts. Matching Toast's cloud system with bundled payments would eat their own
+              revenue, so they can't easily follow.</li>
+            <li><b>Doesn't hold against Square and Clover.</b> Both now offer the restaurant features Toast was known
+              for, without hurting their core business.</li>
+            <li><b>Unproven: shipping speed.</b> Toast shipped Toast IQ, Drive-Thru and a labor agent in about 18
+              months. Square shipped its own agents on a similar timeline.</li>
+            <li><b>Emerging: a data flywheel.</b> More locations could mean better AI, but it isn't proven, and pooling
+              data for pricing carries legal risk.</li>
+            <li><b>Real but limited: switching costs.</b> They explain why customers stay, not why Toast wins new ones.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="ch" id="found">
+        <div class="chs">
+          <div class="pin">
+            <figure class="slide" style="background:#fff;color:#1C1C1C" aria-label="Slide 4 of 10">
+              <div class="si" style="border-top: 1.11cqw solid #FF4C00;">
+                <div class="sk mono" style="color:#666360"><span>What I found</span><span>04 / 10</span></div>
+                <div style="border-top:0.28cqw dashed #E2DDD8;opacity:1;margin-top:2.96cqw"></div>
+                <h2 class="sh" style="font-size:7.78cqw;margin-top:5.93cqw">Rivals caught up on the features.</h2>
+                <ul class="sbody"
+                  style="margin:4.07cqw 0 0;padding:0;list-style:none;color:#3D3D3D;display:flex;flex-direction:column;gap:2.04cqw">
+                  <li>✓ Square now goes after full-service restaurants and multi-location chains.</li>
+                  <li>✓ Clover has its own kitchen screens and table maps.</li>
+                </ul>
+                <div class="sfill" style="gap:2.59cqw">
+                  <div class="mono"
+                    style="font-size:2.41cqw;letter-spacing:.06em;text-transform:uppercase;color:#666360">Share of small
+                    restaurants</div>
+                  <div
+                    style="display:grid;grid-template-columns:15.74cqw minmax(0,1fr) 11.11cqw;align-items:center;column-gap:2.22cqw;row-gap:2.22cqw;font-size:3.52cqw;font-weight:500">
+                    <span style="">Clover</span>
+                    <div style="height:5.19cqw;width:100%;background:#B8B2AC;border-radius:2.59cqw"></div><span
+                      style="text-align:right;">~20%</span><span style="font-weight:600;color:#D63F00">Toast</span>
+                    <div style="height:5.19cqw;width:85%;background:#FF4C00;border-radius:2.59cqw"></div><span
+                      style="text-align:right;font-weight:600;color:#D63F00">~17%</span><span style="">Square</span>
+                    <div style="height:5.19cqw;width:65%;background:#B8B2AC;border-radius:2.59cqw"></div><span
+                      style="text-align:right;">~13%</span>
+                  </div>
+                  <p style="margin:0;font-size:3.89cqw;font-weight:500;line-height:1.25">With small restaurants, Toast
+                    isn't even in first place.</p>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="chd">
+          <div class="label">04 · What I found</div>
+          <h3 class="cht">The small-restaurant edge is gone</h3>
+
+          <p class="take">Rivals caught up on features, and Toast's two head starts with small restaurants are eroding.
+          </p>
+          <ul>
+            <li><b>Local density.</b> Toast serves 20 to 30% or more of restaurants in its strongest cities. But Square
+              went from almost no field sales reps to more than 100 in 2025.</li>
+            <li><b>More revenue per restaurant.</b> About $13,000 a year per location, versus roughly $7,500 at
+              Lightspeed (measured differently, so directional). Part of it comes from required payments and long
+              contracts.</li>
+          </ul>
+          <p><b>What customers say backs this up.</b> The product scores well, the experience around it doesn't. Support
+            is the most common complaint on G2 and Toast's weakest score on Software Advice (3.7 versus 4.1 overall).
+            Billing and long contracts drive most Better Business Bureau complaints. Card deposits reached restaurants
+            late four times in 2026.</p>
+        </div>
+      </section>
+      <section class="ch" id="edge">
+        <div class="chs">
+          <div class="pin">
+            <figure class="slide" style="background:#fff;color:#1C1C1C" aria-label="Slide 5 of 10">
+              <div class="si" style="border-top: 1.11cqw solid #FF4C00;">
+                <div class="sk mono" style="color:#666360"><span>The real edge</span><span>05 / 10</span></div>
+                <div style="border-top:0.28cqw dashed #E2DDD8;opacity:1;margin-top:2.96cqw"></div>
+                <h2 class="sh" style="font-size:7.78cqw;margin-top:5.93cqw">Where Toast is actually ahead: <span
+                    style="color:#FF4C00">big chains.</span></h2>
+                <p class="sbody" style="margin:2.96cqw 0 0;color:#3D3D3D">Chains outside drive-thru fast food are
+                  ripping out old in-store systems. Lately, many are picking Toast.</p>
+                <div class="sfill">
+                  <div
+                    style="display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2.22cqw;font-size:4.07cqw;border-top:0.19cqw solid #1C1C1C">
+                    <span class="crow" style="font-weight:600">Applebee's</span><span class="crow mono"
+                      style="color:#D63F00;text-align:right;font-size:3.33cqw">~1,600</span><span class="crow"
+                      style="font-weight:600">Papa Murphy's</span><span class="crow mono"
+                      style="color:#D63F00;text-align:right;font-size:3.33cqw">1,000+</span><span class="crow"
+                      style="font-weight:600">Bagel Brands</span><span class="crow mono"
+                      style="color:#D63F00;text-align:right;font-size:3.33cqw">~800</span><span class="crow"
+                      style="font-weight:600">Hungry Howie's</span><span class="crow mono"
+                      style="color:#D63F00;text-align:right;font-size:3.33cqw">~500</span></div>
+                  <p style="margin:2.22cqw 0 0;font-size:2.96cqw;color:#666360">Plus TGI Fridays, Ruby Tuesday and Kung
+                    Fu Tea. Counts are locations.</p>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="chd">
+          <div class="label">05 · The real edge</div>
+          <h3 class="cht">Big chains outside drive-thru fast food</h3>
+
+          <p class="take">Toast's one structural edge is replacing old in-store systems at large sit-down and casual
+            chains.</p>
+          <p>Since 2025 it has signed Applebee's (about 1,600 restaurants), Papa Murphy's (1,000+), Bagel Brands (800),
+            Hungry Howie's (500), Ruby Tuesday, TGI Fridays and Kung Fu Tea. The largest Square restaurant win I found
+            over the same period was around 85 locations.</p>
+          <p>Legacy vendors can't follow without giving up on-premise revenue, and every national brand Toast wins makes
+            the next chain more comfortable switching.</p>
+        </div>
+      </section>
+      <section class="ch" id="thesis">
+        <div class="chs">
+          <div class="pin">
+            <figure class="slide" style="background:#1C1C1C;color:#fff" aria-label="Slide 6 of 10">
+              <div class="si" style="border-top: 1.11cqw solid #FF4C00;">
+                <div class="sk mono" style="color:#B5B1AD"><span>The thesis</span><span>06 / 10</span></div>
+                <div style="border-top:0.28cqw dashed #444240;opacity:1;margin-top:2.96cqw"></div>
+                <div class="sfill" style="gap:4.07cqw">
+                  <div class="mono"
+                    style="font-size:2.59cqw;letter-spacing:.08em;text-transform:uppercase;color:#FF4C00">So here's my
+                    take</div>
+                  <h2 class="sh" style="font-size:7.78cqw;margin:0">Toast's future rides on two bets it hasn't won yet.
+                  </h2>
+                  <div class="sbody" style="display:grid;grid-template-columns:6.67cqw minmax(0,1fr);row-gap:2.22cqw">
+                    <span class="mono" style="color:#FF4C00">01</span><span>Big chains that are only starting to
+                      switch.</span><span class="mono" style="color:#FF4C00">02</span><span>AI agents that rivals are
+                      starting to give away for free.</span></div>
+                  <div style="border-top:0.19cqw solid #444240"></div>
+                  <p class="sbody" style="margin:0;color:#D9D5D1">Let's look at each one.</p>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="chd">
+          <div class="label">06 · The thesis</div>
+          <h3 class="cht">Two bets Toast hasn't won yet</h3>
+
+          <p class="take">Toast grew by adding one neighboring job at a time. Rivals have copied most of those jobs, so
+            its future now rides on two bets.</p>
+          <ol>
+            <li><b>2013:</b> point of sale with built-in payments.</li>
+            <li><b>Around 2018:</b> tableside ordering, kitchen screens, online ordering.</li>
+            <li><b>2019:</b> payroll and loans.</li>
+            <li><b>2020:</b> order and pay from a phone.</li>
+            <li><b>2021 to 2022:</b> invoices, food costs, scheduling.</li>
+            <li><b>2023 to 2026:</b> marketing and loyalty, then chains, retail and international.</li>
+            <li><b>2025 to 2026:</b> an AI layer and agents.</li>
+          </ol>
+          <p>The AI layer is Toast's bet to make the bundle itself matter, because an agent works best when sales, staff
+            and costs sit in one system.</p>
+        </div>
+      </section>
+      <section class="ch" id="bet-chains">
+        <div class="chs">
+          <div class="pin">
+            <figure class="slide" style="background:#fff;color:#1C1C1C" aria-label="Slide 7 of 10">
+              <div class="si" style="border-top: 1.11cqw solid #FF4C00;">
+                <div class="sk mono" style="color:#666360"><span>Bet #1 · Big chains</span><span>07 / 10</span></div>
+                <div style="border-top:0.28cqw dashed #E2DDD8;opacity:1;margin-top:2.96cqw"></div>
+                <h2 class="sh" style="font-size:7.41cqw;margin-top:5.93cqw">Big chains are signing up. None has fully
+                  moved over yet.</h2>
+                <div class="sfill" style="gap:4.07cqw">
+                  <div>
+                    <div class="sh"
+                      style="font-size:20.37cqw;line-height:.95;letter-spacing:-.05em;color:#FF4C00;margin:0">&lt;10%
+                    </div>
+                    <div class="sbody" style="color:#3D3D3D;margin-top:1.11cqw">of Toast's ARR comes from enterprise,
+                      international and retail combined. That's about $200M.</div>
+                  </div>
+                  <div class="srule"></div>
+                  <p style="margin:0;font-size:4.26cqw;font-weight:500;line-height:1.25;color:#D63F00">Until one chain
+                    finishes its rollout, this edge is a promise, not proof.</p>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="chd">
+          <div class="label">07 · Bet one</div>
+          <h3 class="cht">Big chains: signed, not yet switched</h3>
+
+          <p class="take">Enterprise, international and retail are still under 10% of Toast's ARR, about $200M, though
+            they doubled in 2025.</p>
+          <p>The catch is that these are signed deals, not finished rollouts. No large chain has publicly completed its
+            switch, and Applebee's parent still describes its rollout as in progress about 18 months after signing. A
+            platform-wide outage, like the critical one in December 2025, would hit every location of a chain at once.
+          </p>
+          <p><b>My decision rule:</b> if signed chains aren't substantially live within about two years, the edge in
+            winning deals isn't turning into an edge in running them.</p>
+        </div>
+      </section>
+      <section class="ch" id="bet-ai">
+        <div class="chs">
+          <div class="pin">
+            <figure class="slide" style="background:#fff;color:#1C1C1C" aria-label="Slide 8 of 10">
+              <div class="si" style="border-top: 1.11cqw solid #FF4C00;">
+                <div class="sk mono" style="color:#666360"><span>Bet #2 · AI agents</span><span>08 / 10</span></div>
+                <div style="border-top:0.28cqw dashed #E2DDD8;opacity:1;margin-top:2.96cqw"></div>
+                <h2 class="sh" style="font-size:7.04cqw;margin-top:5.93cqw">Toast's AI is showing results. Square's AI
+                  is free.</h2>
+                <div class="sfill">
+                  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.41cqw">
+                    <div
+                      style="background:#F7F4F1;color:#1C1C1C;border-radius:2.22cqw;padding:3.15cqw;display:flex;flex-direction:column;gap:1.85cqw">
+                      <div>
+                        <div style="font-weight:600;font-size:3.89cqw;color:#D63F00">Toast IQ</div>
+                        <div style="font-size:2.31cqw;color:#666360">results Toast reports</div>
+                      </div>
+                      <div>
+                        <div style="font-weight:600;font-size:5.93cqw;line-height:1;color:#1C1C1C">8%</div>
+                        <div style="font-size:2.59cqw;line-height:1.3;color:#3D3D3D">sales lift from the Grow agent
+                          ($499/month)</div>
+                      </div>
+                      <div>
+                        <div style="font-weight:600;font-size:5.93cqw;line-height:1;color:#1C1C1C">41%</div>
+                        <div style="font-size:2.59cqw;line-height:1.3;color:#3D3D3D">fewer overtime hours with the Team
+                          agent</div>
+                      </div>
+                      <div>
+                        <div style="font-weight:600;font-size:5.93cqw;line-height:1;color:#1C1C1C">~40K</div>
+                        <div style="font-size:2.59cqw;line-height:1.3;color:#3D3D3D">locations using it every week</div>
+                      </div>
+                    </div>
+                    <div
+                      style="background:#1C1C1C;color:#fff;border-radius:2.22cqw;padding:3.15cqw;display:flex;flex-direction:column;gap:1.85cqw">
+                      <div>
+                        <div style="font-weight:600;font-size:3.89cqw;color:#fff">Squaremates</div>
+                        <div style="font-size:2.31cqw;color:#B5B1AD">Square's AI agents</div>
+                      </div>
+                      <div>
+                        <div style="font-weight:600;font-size:5.93cqw;line-height:1;color:#FF4C00">$0</div>
+                        <div style="font-size:2.59cqw;line-height:1.3;color:#D9D5D1">extra to use them</div>
+                      </div>
+                      <div>
+                        <div style="font-weight:600;font-size:5.93cqw;line-height:1;color:#fff">Nov 12</div>
+                        <div style="font-size:2.59cqw;line-height:1.3;color:#D9D5D1">open to all Square sellers, 2026
+                        </div>
+                      </div>
+                      <div>
+                        <div style="font-weight:600;font-size:5.93cqw;line-height:1;color:#fff">July</div>
+                        <div style="font-size:2.59cqw;line-height:1.3;color:#D9D5D1">ordering via ChatGPT and Claude
+                          went live</div>
+                      </div>
+                    </div>
+                  </div>
+                  <p style="margin:2.78cqw 0 0;font-size:3.33cqw;line-height:1.35;color:#3D3D3D">If AI becomes a free
+                    feature, charging for it stops being an edge.</p>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="chd">
+          <div class="label">08 · Bet two</div>
+          <h3 class="cht">AI agents, and the prediction that landed</h3>
+
+          <p class="take">Toast's AI shows measured results, but Square gives its agents away, and AI that's free stops
+            being a reason to choose Toast.</p>
+          <p><b>My prediction:</b> Toast's next major release would be an AI agent for labor, because it already owns
+            the whole loop. Sales history predicts how busy a shift will be, scheduling comes from Sling, and hours and
+            tips flow into payroll. Inventory and bookkeeping depend on messier outside data.</p>
+          <p><b>What would have proven me wrong:</b> an inventory or bookkeeping agent first, or a chain-first launch.
+          </p>
+          <p><b>Result:</b> Toast launched Toast IQ Team with a Scheduling Agent in its Q3 2026 release. Beta users
+            averaged <b>41% fewer overtime hours</b> per employee.</p>
+          <p>There's also a legal edge to watch. The obvious way to make Toast's AI smarter is learning across
+            restaurants, and that becomes risky if it touches prices, after a 2026 appeals ruling on shared pricing
+            software and California's new limits on pricing algorithms.</p>
+        </div>
+      </section>
+      <section class="ch" id="builds">
+        <div class="chs">
+          <div class="pin">
+            <figure class="slide" style="background:#fff;color:#1C1C1C" aria-label="Slide 9 of 10">
+              <div class="si" style="border-top: 1.11cqw solid #FF4C00;">
+                <div class="sk mono" style="color:#666360"><span>What I'd build</span><span>09 / 10</span></div>
+                <div style="border-top:0.28cqw dashed #E2DDD8;opacity:1;margin-top:2.96cqw"></div>
+                <h2 class="sh" style="font-size:7.41cqw;margin-top:5.93cqw">So what makes either bet <span
+                    style="color:#FF4C00">stick?</span></h2>
+                <p class="sbody" style="margin:2.41cqw 0 0;color:#3D3D3D;font-size:3.15cqw">Something rivals can't copy
+                  or give away. Here's what I'd build:</p>
+                <div class="sfill" style="gap:2.41cqw">
+                  <div
+                    style="background:#F7F4F1;border-radius:2.22cqw;padding:3.52cqw;display:flex;flex-direction:column;gap:1.30cqw">
+                    <div style="display:flex;gap:1.85cqw;align-items:baseline"><span class="mono"
+                        style="font-size:2.78cqw;color:#D63F00">01</span><span
+                        style="font-weight:600;font-size:4.63cqw;line-height:1.1">Pooled buying</span></div>
+                    <p style="margin:0;font-size:3.15cqw;line-height:1.4">Pool demand across restaurants so each one
+                      buys food cheaper.</p>
+                    <p style="margin:0;font-size:2.59cqw;line-height:1.4;color:#666360">Hard to copy: the buyers,
+                      suppliers and volume in one area.</p>
+                  </div>
+                  <div
+                    style="background:#F7F4F1;border-radius:2.22cqw;padding:3.52cqw;display:flex;flex-direction:column;gap:1.30cqw">
+                    <div style="display:flex;gap:1.85cqw;align-items:baseline"><span class="mono"
+                        style="font-size:2.78cqw;color:#D63F00">02</span><span
+                        style="font-weight:600;font-size:4.63cqw;line-height:1.1">Shared learning</span></div>
+                    <p style="margin:0;font-size:3.15cqw;line-height:1.4">Learn which actions actually worked across
+                      restaurants, so AI advice keeps improving.</p>
+                    <p style="margin:0;font-size:2.59cqw;line-height:1.4;color:#666360">Hard to copy: years of tested
+                      results.</p>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="chd">
+          <div class="label">09 · What I'd build</div>
+          <h3 class="cht">Two builds rivals can't copy</h3>
+
+          <p class="take">Each build turns something Toast already has into value a rival can't copy or give away.</p>
+          <div class="bcards">
+            <div class="bcard">
+              <div class="label">01 · For bet one and small restaurants</div>
+              <h4>Pooled procurement</h4>
+              <p>A purchasing agent that pools committed demand across nearby restaurants to negotiate better food
+                prices. It forecasts what to buy, applies each restaurant's rules, pools demand by product and area,
+                compares offers and checks invoices.</p>
+              <p><b>Why it holds:</b> savings grow with local density, which rivals can't copy. Real savings would let
+                Toast keep restaurants with value instead of contracts.</p>
+              <p><b>Pilot:</b> a small basket of standard products in one region, through a procurement partner.</p>
+              <p><b>Risk:</b> distributors may side with rivals, and restaurants on thin margins may not commit volume.
+              </p>
+            </div>
+            <div class="bcard">
+              <div class="label">02 · For bet two</div>
+              <h4>Shared learning</h4>
+              <p>A system behind Toast's agents that records each action, its context and its measured result, so advice
+                improves from tested evidence across comparable restaurants.</p>
+              <p><b>Why it holds:</b> rivals can copy an agent, but not years of measured results. Chains can run
+                controlled tests across their own locations first.</p>
+              <p><b>The line I'd draw:</b> no shared evidence on pricing. Pricing advice uses only each restaurant's own
+                data.</p>
+              <p><b>Pilot:</b> one location's history alone versus evidence from other locations too, on one decision
+                like a returning-guest offer.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="ch" id="watch">
+        <div class="chs">
+          <div class="pin">
+            <figure class="slide" style="background:#fff;color:#1C1C1C" aria-label="Slide 10 of 10">
+              <div class="si" style="border-top: 1.11cqw solid #FF4C00;">
+                <div class="sk mono" style="color:#666360"><span>What to watch</span><span>10 / 10</span></div>
+                <div style="border-top:0.28cqw dashed #E2DDD8;opacity:1;margin-top:2.96cqw"></div>
+                <h2 class="sh" style="font-size:7.41cqw;margin-top:5.93cqw">Three signals I'm watching next.</h2>
+                <div class="sfill">
+                  <div
+                    style="display:grid;grid-template-columns:8.15cqw minmax(0,1fr);column-gap:1.85cqw;padding:2.41cqw 0;border-top:0.19cqw solid #1C1C1C">
+                    <span class="mono" style="font-size:3.15cqw;color:#D63F00">01</span>
+                    <div>
+                      <div style="font-weight:600;font-size:3.70cqw;line-height:1.15">A food-cost agent</div>
+                      <div style="font-size:2.78cqw;line-height:1.4;color:#3D3D3D;margin-top:0.74cqw">Food and labor are
+                        a restaurant's two biggest costs. Labor already has an agent.</div>
+                    </div>
+                  </div>
+                  <div
+                    style="display:grid;grid-template-columns:8.15cqw minmax(0,1fr);column-gap:1.85cqw;padding:2.41cqw 0;border-top:0.19cqw solid #ECE8E4">
+                    <span class="mono" style="font-size:3.15cqw;color:#D63F00">02</span>
+                    <div>
+                      <div style="font-weight:600;font-size:3.70cqw;line-height:1.15">Basic AI in the standard plan
+                      </div>
+                      <div style="font-size:2.78cqw;line-height:1.4;color:#3D3D3D;margin-top:0.74cqw">The obvious answer
+                        to rivals giving AI away.</div>
+                    </div>
+                  </div>
+                  <div
+                    style="display:grid;grid-template-columns:8.15cqw minmax(0,1fr);column-gap:1.85cqw;padding:2.41cqw 0;border-top:0.19cqw solid #ECE8E4">
+                    <span class="mono" style="font-size:3.15cqw;color:#D63F00">03</span>
+                    <div>
+                      <div style="font-weight:600;font-size:3.70cqw;line-height:1.15">A big chain finishing its switch
+                      </div>
+                      <div style="font-size:2.78cqw;line-height:1.4;color:#3D3D3D;margin-top:0.74cqw">That's when the
+                        chain bet turns into proof.</div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  style="background:#FF4C00;color:#1C1C1C;border-radius:2.22cqw;padding:3.15cqw 3.70cqw;display:flex;justify-content:space-between;align-items:center;gap:2.22cqw">
+                  <div>
+                    <div style="font-weight:600;font-size:4.26cqw;line-height:1.1">Which bet would you back?</div>
+                    <div style="font-size:2.59cqw;margin-top:0.74cqw">The full teardown is below.</div>
+                  </div><span style="font-size:2.59cqw;font-weight:600;white-space:nowrap">Harsh Rao</span>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+        <div class="chd">
+          <div class="label">10 · What to watch</div>
+          <h3 class="cht">Three signals, and an open question</h3>
+
+          <p class="take">These are the moves that would confirm or break the thesis over the next year.</p>
+          <ul>
+            <li><b>A food-cost agent, likely in 2027.</b> Toast's CEO has named it, and Square's agent already drafts
+              restocking orders.</li>
+            <li><b>Basic AI folded into the standard plan.</b> Square's agents are free, while Toast IQ Grow costs $499
+              a month.</li>
+            <li><b>A big chain finishing its switch.</b> That's when the chain bet turns into proof.</li>
+            <li><b>Ordering through AI assistants.</b> Square restaurants take orders in ChatGPT and Claude. Toast is
+              only in Google's Ask Maps so far.</li>
+          </ul>
+          <div class="ask"><b>Which bet would you back?</b> I'd love to hear it, in the comments on my LinkedIn post or
+            over <a href="https://calendar.app.google/qdVcu8KmKcEHwFSH9" target="_blank" rel="noopener">a 15-minute
+              call</a>.</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="narrow" style="margin-top:24px">
+      <details class="deep" id="sources">
+        <summary><span><span class="label">Receipts</span><span class="dt">Sources and research log
+              (38)</span></span><span class="chev" aria-hidden="true">+</span></summary>
+        <div class="deepb">
+          <table class="t">
+            <thead>
+              <tr>
+                <th>CHECKED</th>
+                <th>SOURCE</th>
+                <th>WHAT IT GAVE ME</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://www.sec.gov/Archives/edgar/data/0001650164/000165016426000214/tost-20260930xexhibit991.htm"
+                    target="_blank" rel="noopener">Toast Q3 2026 earnings release (SEC)</a></td>
+                <td>Q3 2026 revenue, gross profit by line, ARR split, locations, GPV, hardware loss, loans held,
+                  guidance, CFO transition</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://finviz.com/news/415059/toast-misses-the-eps-bar-but-raises-guidance-a-third-time-as-slowing-payments-growth-and-a-very-modest-2027-margin-signal-complicate-the-story"
+                    target="_blank" rel="noopener">Toast Q3 2026 results coverage (Earnings Whispers via Finviz)</a>
+                </td>
+                <td>Enterprise, international and retail ARR, slowing payments growth</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://www.sec.gov/Archives/edgar/data/0001650164/000165016426000164/tost-20260630.htm"
+                    target="_blank" rel="noopener">Toast Q2 2026 10-Q (SEC)</a></td>
+                <td>Q2 2026 figures, one reportable segment</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://www.nasdaq.com/articles/toast-q2-earnings-call-highlights" target="_blank"
+                    rel="noopener">Toast Q2 2026 earnings call highlights (Nasdaq)</a></td>
+                <td>Hardware and memory chip costs, hardware inventory</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://www.fool.com/earnings/call-transcripts/2026/05/07/toast-tost-q1-2026-earnings-call-transcript/"
+                    target="_blank" rel="noopener">Toast Q1 2026 earnings call transcript (Motley Fool)</a></td>
+                <td>Agent roadmap, Toast IQ adoption, Toast IQ Grow results</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://www.businesswire.com/news/home/20260212058106/en/toast-announces-fourth-quarter-and-full-year-2025-financial-results/"
+                    target="_blank" rel="noopener">Toast Q4 2025 results (Business Wire)</a></td>
+                <td>FY2025 results, enterprise wins</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://www.fool.com/earnings/call-transcripts/2026/02/12/toast-tost-q4-2025-earnings-call-transcript"
+                    target="_blank" rel="noopener">Toast Q4 2025 earnings call transcript (Motley Fool)</a></td>
+                <td>Net retention, take rate, tariffs, Toast Capital</td>
+              </tr>
+              <tr>
+                <td>Sep 2026</td>
+                <td><a
+                    href="https://d18rn0p25nwr6d.cloudfront.net/CIK-0001650164/12ba61a9-f309-4bda-a481-8d1489085e1b.pdf"
+                    target="_blank" rel="noopener">Toast FY2025 annual report (10-K)</a></td>
+                <td>Business description, customer base</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://www.platformaeronaut.com/p/toast-tost-2025-ubs-tmt-conference" target="_blank"
+                    rel="noopener">Toast 2025 UBS conference notes (Platform Aeronaut)</a></td>
+                <td>Enterprise payments attach, take-rate drivers</td>
+              </tr>
+              <tr>
+                <td>Oct 2026</td>
+                <td><a
+                    href="https://www.insidermonkey.com/blog/toast-inc-nysetost-q1-2023-earnings-call-transcript-1149153/?amp=1"
+                    target="_blank" rel="noopener">Toast Q1 2023 earnings call transcript (Insider Monkey)</a></td>
+                <td>Local density &quot;flywheel&quot; markets</td>
+              </tr>
+              <tr>
+                <td>Oct 2026</td>
+                <td><a href="https://alexandre.substack.com/p/toast-a-lesson-on-expanding-your" target="_blank"
+                    rel="noopener">Toast Investor Day coverage (Alexandre Dewez)</a></td>
+                <td>Multi-product adoption</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://finance.yahoo.com/news/inside-toast-2025-hiring-binge-103800066.html"
+                    target="_blank" rel="noopener">Toast hiring in 2025 (Payments Dive via Yahoo Finance)</a></td>
+                <td>Employee count</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://pos.toasttab.com/news" target="_blank" rel="noopener">Toast newsroom</a></td>
+                <td>Enterprise wins (Applebee&#x27;s, TGI Fridays, Hungry Howie&#x27;s, Kung Fu Tea), Instacart
+                  partnership</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://www.restaurantbusinessonline.com/technology/tech-giant-toast-coming-drive-thru"
+                    target="_blank" rel="noopener">Toast is coming for the drive-thru (Restaurant Business)</a></td>
+                <td>Enterprise wins concentrated in sit-down dining, Drive-Thru</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://www.nrn.com/restaurant-technology/toast-unveils-an-array-of-new-ai-agents-for-restaurants"
+                    target="_blank" rel="noopener">Toast&#x27;s new AI agents (Nation&#x27;s Restaurant News)</a></td>
+                <td>Toast IQ Team, Scheduling Agent results, Menu Agent</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://www.digitaltransactions.net/square-toast-jump-into-ai-boosted-google-maps/"
+                    target="_blank" rel="noopener">Square and Toast in Google Ask Maps (Digital Transactions)</a></td>
+                <td>Toast&#x27;s AI ordering through Google</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://www.fsrmagazine.com/feature/dine-brands-looks-to-find-new-ways-to-win-at-applebees-and-ihop/"
+                    target="_blank" rel="noopener">Dine Brands on Applebee&#x27;s and IHOP (FSR Magazine)</a></td>
+                <td>Applebee&#x27;s rollout still in progress</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://status.toasttab.com" target="_blank" rel="noopener">Toast status page</a> and <a
+                    href="https://pingoru.io/providers/toast/outage-history" target="_blank" rel="noopener">Pingoru
+                    incident history</a></td>
+                <td>Incident counts, deposit delays</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://support.toasttab.com" target="_blank" rel="noopener">Toast support center</a></td>
+                <td>Offline mode, online ordering during outages, benchmarking</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://block.xyz/documents/block-investor-day-2025-go-to-market-strategy.pdf"
+                    target="_blank" rel="noopener">Block Investor Day 2025: go-to-market</a></td>
+                <td>Square field sales growth</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://s29.q4cdn.com/628966176/files/doc_financials/2025/q3/Block_3Q25_Shareholder-Letter.pdf"
+                    target="_blank" rel="noopener">Block Q3 2025 shareholder letter</a></td>
+                <td>Square&#x27;s restaurant push and payment volume</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://www.zacks.com/stock/news/2981398/block-pushes-square-further-into-restaurants-can-growth-accelerate"
+                    target="_blank" rel="noopener">Square restaurant momentum (Zacks)</a></td>
+                <td>Square restaurant payment volume growth, Q2 2026</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://squareup.com/us/en/press" target="_blank" rel="noopener">Square newsroom</a></td>
+                <td>Square&#x27;s multi-location wins (Cascadia, Dimassi&#x27;s, The Hat)</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://squareup.com/help" target="_blank" rel="noopener">Square support center</a></td>
+                <td>Square coursing, table management, kitchen display</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://squareup.com/us/en/squaremates" target="_blank" rel="noopener">Squaremates
+                    (Square)</a> and <a href="https://siliconangle.com/?p=853779" target="_blank" rel="noopener">launch
+                    coverage (SiliconANGLE)</a></td>
+                <td>Square&#x27;s AI agent, features and pricing</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://venturebeat.com/ai/restaurants-can-now-accept-orders-placed-directly-from-chatgpt-and-claude-thanks-to-squares-new-low-fee-no-setup-integration"
+                    target="_blank" rel="noopener">Square ordering in ChatGPT and Claude (VentureBeat)</a></td>
+                <td>AI assistant ordering</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://www.businesswire.com/news/home/20240514320891/en" target="_blank"
+                    rel="noopener">Performance Foodservice and Square (Business Wire)</a></td>
+                <td>Distributor partnership with Square</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://clover.com/pos-solutions/full-service-restaurant" target="_blank"
+                    rel="noopener">Clover full-service restaurants</a></td>
+                <td>Clover&#x27;s kitchen display and table service features</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://www.digitaltransactions.net/fiserv-caps-a-sub-par-year-with-a-disappointing-fourth-quarter/"
+                    target="_blank" rel="noopener">Fiserv Q4 2025 results (Digital Transactions)</a></td>
+                <td>Clover growth slowing</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://www.duck-hub.com/blog/restaurant-pos-market-statistics" target="_blank"
+                    rel="noopener">Restaurant POS market statistics (Duckhub, citing Baird)</a></td>
+                <td>Small-restaurant market share</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://chowly.com/resources/blogs/toast-vs-square-for-restaurants/" target="_blank"
+                    rel="noopener">Toast vs Square (Chowly)</a> and <a
+                    href="https://www.katalystos.com/reviews/toast-vs-square" target="_blank" rel="noopener">Toast vs
+                    Square (Katalyst)</a></td>
+                <td>Feature depth comparison</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://partech.com" target="_blank" rel="noopener">PAR Technology</a></td>
+                <td>Cross-location learning at a rival</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://stripe.com/blog/everything-we-announced-at-sessions-2026" target="_blank"
+                    rel="noopener">Stripe Sessions 2026</a> and <a href="https://stripe.com/customers/waffle"
+                    target="_blank" rel="noopener">Waffle case study (Stripe)</a></td>
+                <td>Stripe&#x27;s in-person payments strategy</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://www.g2.com/products/toast/reviews" target="_blank" rel="noopener">Toast reviews
+                    (G2)</a> and <a href="https://www.softwareadvice.com/retail/toast-pos-profile/reviews/"
+                    target="_blank" rel="noopener">Toast reviews (Software Advice)</a></td>
+                <td>Support and billing complaints, ratings</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://bestguide.com/review/toast-pos/" target="_blank" rel="noopener">Toast review
+                    (BestGuide, BBB summary)</a> and <a href="https://startupowl.com/reviews/toast" target="_blank"
+                    rel="noopener">Toast review (StartupOwl, Trustpilot summary)</a></td>
+                <td>BBB complaints, Trustpilot rating</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://www.spoton.com/blog/ruby-chows-selects-spoton/" target="_blank" rel="noopener">Ruby
+                    Chow&#x27;s switch to SpotOn (SpotOn)</a></td>
+                <td>Example of a restaurant leaving Toast</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a href="https://tonicpos.com/the-fee-that-is-quietly-eating-your-margin/" target="_blank"
+                    rel="noopener">Restaurant margins (Tonic POS, citing NRA)</a></td>
+                <td>Restaurant profit margins</td>
+              </tr>
+              <tr>
+                <td>Nov 2026</td>
+                <td><a
+                    href="https://www.paulweiss.com/insights/client-memos/the-antitrust-landscape-for-algorithmic-pricing-key-decisions-and-takeaways"
+                    target="_blank" rel="noopener">Algorithmic pricing antitrust (Paul, Weiss)</a> and <a
+                    href="https://www.mofo.com/resources/insights/260126-lessons-questions-antitrust-scrutiny-algorithms"
+                    target="_blank" rel="noopener">antitrust outlook (Morrison Foerster)</a></td>
+                <td>Pricing software lawsuits, California law</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <!-- <section class="sec rv"><div class="label">What this shows</div><div><p>I can take a crowded market, find the one advantage that actually holds, and turn it into specific bets with ways to test them.</p></div></section> -->
+      <div class="author"><span class="mono-av" aria-hidden="true">H</span>
+        <div><b>Harsh Rao</b>
+          <p>Ex-Akamai software engineer, now an MBA candidate at Carnegie Mellon's Tepper School. I write teardowns
+            like this one while recruiting for product and strategy roles.</p>
+          <p style="margin-top:8px"><a href="index.html">See my other work →</a> · <a
+              href="https://calendar.app.google/qdVcu8KmKcEHwFSH9" target="_blank" rel="noopener">Grab 15 minutes ↗</a>
+          </p>
+        </div>
+      </div>
+      <div class="next"><a href="index.html#work"><span class="label">Back</span><span class="nt">All work</span></a><a
+          href="gpu-demand-model.html" style="text-align:right"><span class="label">Next case study</span><span
+            class="nt">GPU Demand Model →</span></a></div>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap"><span>© HARSH RAO 2026</span><a href="mailto:harshsh2@tepper.cmu.edu">harshsh2@tepper.cmu.edu</a>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var links = [].slice.call(document.querySelectorAll('#jump a'));
+      var ids = links.map(function (a) { return a.getAttribute('href').slice(1); });
+      var bar = document.getElementById('jump'), ticking = false;
+      function onScroll() {
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          var active = null;
+          ids.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.4) active = id; });
+          links.forEach(function (a) {
+            var on = a.getAttribute('href') === '#' + active;
+            if (on && !a.classList.contains('on')) { a.classList.add('on'); bar.scrollTo({ left: a.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - 24, behavior: 'smooth' }); }
+            if (!on) a.classList.remove('on');
+          });
+        });
+      }
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      var s = document.getElementById('sources');
+      document.querySelectorAll('a[href="#sources"]').forEach(function (a) { a.addEventListener('click', function () { s.open = true; }); });
+    })();
+  </script>
+</body>
+
+</html>

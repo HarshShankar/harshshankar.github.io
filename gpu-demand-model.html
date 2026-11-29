@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Demand Model · Harsh Rao</title>
+<meta name="description" content="How much compute does AI coaching on Whoop actually need? A first-principles sizing in Python, and a build-or-buy call per tier.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://harshshankar.github.io/gpu-demand-model.html">
+<meta property="og:title" content="GPU Demand Model: what Whoop's AI coach costs to run">
+<meta property="og:description" content="How much compute does AI coaching on Whoop actually need? A first-principles sizing in Python, and a build-or-buy call per tier.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Cpath d='M20 16v32M44 16v32M20 32h24' stroke='%23D7FF3A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+.tldr{background:#fff;border-radius:16px;padding:22px 24px;font-size:17px;line-height:1.6}
+/* jump bar */
+.jump{position:sticky;top:0;z-index:20;background:rgba(246,246,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid #E1E1DC}
+.jump .in{max-width:1180px;margin:0 auto;padding:10px 32px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.jump .in::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;font:12px 'JetBrains Mono',monospace;letter-spacing:.04em;text-decoration:none;color:#555;padding:9px 10px;border-radius:99px}
+.jump a.on{background:#111;color:#F6F6F4}.jump a:hover{color:#111}.jump a.on:hover{color:#F6F6F4}
+/* layout: one pinned panel, chapters on the right */
+.story{max-width:1180px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:64px}
+.side{position:relative}.chs{min-width:0}
+.panel{position:sticky;top:88px;background:#141414;color:#fff;border-radius:20px;padding:26px 26px 24px;box-shadow:0 14px 40px rgba(0,0,0,.12);margin-top:72px}
+.pk{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8d8d8d}
+.bars{margin-top:22px;display:flex;flex-direction:column;gap:16px}
+.brow{display:grid;grid-template-columns:38px minmax(0,1fr);gap:4px 12px;align-items:center;transition:opacity .4s}
+.ba{font-size:13px;color:#cfcfcf}
+.btrack{position:relative;display:flex;height:22px;border-radius:6px;background:#222}
+.seg{display:block;height:100%;transition:opacity .4s,filter .4s}.seg:first-child{border-radius:6px 0 0 6px}.seg.t3{border-radius:0 6px 6px 0}
+.t1,.k1{background:#6B7A3A}.t2,.k2{background:#A4B85A}.t3,.k3{background:#D7FF3A}
+.bt{grid-column:2;font-size:12px;color:#9a9a9a;transition:opacity .4s}.bt b{color:#fff;font-weight:500}
+.whisk{position:absolute;top:50%;height:2px;background:#fff;opacity:0;transition:opacity .4s}
+.whisk::before,.whisk::after{content:"";position:absolute;top:-6px;width:2px;height:14px;background:#fff}.whisk::before{left:0}.whisk::after{right:0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:11px;color:#9a9a9a}.legend i,.tiers i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ro{margin-top:22px;border-top:1px solid #2a2a2a;padding-top:20px;display:grid}
+.rob{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
+.panel[data-step=question] .rob[data-for=question],.panel[data-step=whoop] .rob[data-for=whoop],.panel[data-step=method] .rob[data-for=method],.panel[data-step=assumptions] .rob[data-for=assumptions],.panel[data-step=answer] .rob[data-for=answer],.panel[data-step=sensitivity] .rob[data-for=sensitivity],.panel[data-step=update] .rob[data-for=update],.panel[data-step=recommendation] .rob[data-for=recommendation],.panel[data-step=caveats] .rob[data-for=caveats]{opacity:1;transform:none;pointer-events:auto}
+/* highlight states */
+.panel[data-step=question] .seg,.panel[data-step=whoop] .seg{opacity:.22}.panel[data-step=question] .bt,.panel[data-step=whoop] .bt{opacity:0}
+.panel[data-step=method] .seg{opacity:.22}.panel[data-step=method] .r50 .t3{opacity:1}.panel[data-step=method] .bt{opacity:0}
+.panel[data-step=assumptions] .bt{opacity:0}
+.panel[data-step=answer] .t1,.panel[data-step=answer] .t2{opacity:.35}
+.panel[data-step=sensitivity] .r20,.panel[data-step=sensitivity] .r80{opacity:.25}.panel[data-step=sensitivity] .whisk{opacity:1}
+.panel[data-step=update] .r20,.panel[data-step=update] .r80{opacity:.25}
+.panel[data-step=recommendation] .brow{opacity:.35}
+.panel[data-step=caveats] .brow{opacity:.35}
+/* readout content */
+.rob p{margin:10px 0 0;font-size:15px;line-height:1.5;color:#cfcfcf}.rob p:first-child{margin-top:0}
+.rob .q{color:#D7FF3A}
+.big{font-size:44px;font-weight:600;letter-spacing:-.035em;line-height:1;color:#D7FF3A}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.pair:first-child{margin-top:0}
+.pair b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em;color:#D7FF3A}.pair span{display:block;font-size:13px;color:#aaa;line-height:1.4;margin-top:4px}
+.formula{font:12.5px/1.6 'JetBrains Mono',monospace;color:#D7FF3A;background:#0c0c0c;border-radius:10px;padding:12px 14px}
+.plans{display:flex;flex-direction:column;gap:10px}.plans div{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:baseline;padding-bottom:10px;border-bottom:1px solid #2a2a2a}.plans b{font-weight:600}.plans span{font-size:13px;color:#aaa}.plans em{font-style:normal;font-family:'JetBrains Mono',monospace;color:#D7FF3A;font-size:14px}
+.tiers{display:flex;flex-direction:column;gap:12px}.tiers b{font-weight:600}.tiers span{display:block;font-size:13px;color:#aaa;margin:3px 0 0 16px}
+.cmp+.cmp{margin-top:16px}.cl{font-size:13px;font-weight:600;margin-bottom:6px}
+.cb{display:grid;grid-template-columns:70px 1fr 56px;gap:10px;align-items:center;font-size:12px;color:#aaa;margin-top:4px}.cb i{display:block;height:10px;border-radius:3px;background:#555;min-width:3px}.cb i.lt{background:#D7FF3A}.cb b{color:#fff;font-weight:500;text-align:right}
+.cv{font-size:13px;color:#cfcfcf;margin-top:6px}.cv b{color:#D7FF3A;font-weight:600}
+/* chapters */
+.ch{scroll-margin-top:56px;padding:72px 0;border-top:1px solid #E1E1DC;min-height:70vh;max-width:660px;font-size:17px;line-height:1.7;color:#2b2b2b}
+.ch:first-child,.mchart+.ch{border-top:0}
+.cht{margin:10px 0 0;font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.025em;color:#111}
+.take{font-size:20px;line-height:1.5;color:#111;font-weight:500;margin:18px 0 0}
+.ch p{margin:16px 0 0}.ch ul,.ch ol{margin:16px 0 0;padding-left:20px}.ch li+li{margin-top:8px}
+.ch table.t{margin-top:20px}.ch b{color:#111}
+.ch code{font:14px 'JetBrains Mono',monospace;background:#ECECE7;padding:1px 6px;border-radius:4px}
+.sm{font-size:12px;color:#777}
+.roi{display:none}.mchart{display:none}
+/* sources + author */
+#sources{scroll-margin-top:60px}
+details.deep{border-top:1px solid #E1E1DC;border-bottom:1px solid #E1E1DC}
+details.deep summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;min-height:44px}
+details.deep summary::-webkit-details-marker{display:none}
+.dt{display:block;font-size:21px;font-weight:600;letter-spacing:-.01em;margin-top:6px}
+.chev{font-size:26px;font-weight:300;transition:transform .25s}details[open] .chev{transform:rotate(45deg)}
+.deepb{padding:0 0 30px;overflow-x:auto}.deepb table.t{font-size:14px;min-width:520px}.deepb a{color:#111;text-underline-offset:3px}
+.author{display:flex;gap:18px;align-items:center;background:#fff;border-radius:18px;padding:20px 22px;margin-top:40px}
+.mono-av{width:56px;height:56px;border-radius:50%;background:#D7FF3A;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;flex-shrink:0}
+.author p{margin:2px 0 0;font-size:14px;color:#555}.author a{color:#111}
+@media (max-width: 900px){
+.story{grid-template-columns:1fr;gap:0}
+.side{display:none}
+.mchart{display:block;position:static;margin-top:40px}
+.ch{min-height:0;padding:48px 0}
+.roi{display:block;background:#141414;color:#fff;border-radius:16px;padding:20px;margin-top:20px}
+.ch .roi p{margin:10px 0 0}.ch .roi p:first-child{margin-top:0}.ch .roi b{color:#D7FF3A}.ch .roi .tiers b,.ch .roi .cl{color:#fff}.ch .roi .cb b{color:#fff}
+.ch table.t{font-size:13px;display:block;overflow-x:auto}
+.chwrap{overflow-x:auto}
+}
+@media (prefers-reduced-motion:reduce){.rob,.seg,.brow,.bt,.whisk{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><header class="top"><a href="index.html">← Harsh Rao · Portfolio</a><a href="mailto:harshsh2@tepper.cmu.edu">Email me ↗</a></header></div>
+<main>
+<div class="wrap" style="padding-top:40px">
+<div class="label">Side build · Market sizing · 2026</div>
+<h1>GPU Demand Model</h1>
+<p class="sub">How much compute does AI coaching on Whoop actually need?</p>
+<div class="meta"><div><span class="label">Type</span>Personal project</div><div><span class="label">Tools</span>Python, one CSV of sourced assumptions</div><div><span class="label">Scope</span>3 AI tiers, 20% to 80% adoption</div><div><span class="label">Headline</span>About $3.4M a year at 50% adoption</div></div>
+</div>
+<div class="narrow" style="margin-top:48px">
+<div class="tldr"><b>In short:</b> at 50% adoption, Whoop's AI features need about <b>$3.4M a year</b> of GPU compute, around 107 H100s at peak, and Coach chat is 92% of it. Whoop actually pays OpenAI about $9M a year for that, or <b>$2.58 per member</b>, roughly 1.3% of its cheapest plan. My call: split the hardware by tier, keep chat on the API, and self-host the proactive tier first.</div>
+<div class="stats" style="margin-top:16px"><div class="stat"><strong>$3.4M</strong><span>a year of GPU compute at 50% adoption</span></div><div class="stat"><strong>~107</strong><span>H100s at peak</span></div><div class="stat"><strong>92%</strong><span>of compute is Coach chat</span></div></div>
+</div>
+
+<nav class="jump" aria-label="Chapters" style="margin-top:56px"><div class="in" id="jump"><a href="#question">The question</a><a href="#whoop">What Whoop does</a><a href="#method">The model</a><a href="#assumptions">Assumptions</a><a href="#answer">The answer</a><a href="#sensitivity">Sensitivity</a><a href="#update">GPT-5.1</a><a href="#recommendation">Recommendation</a><a href="#caveats">Caveats</a><a href="#sources">Sources</a></div></nav>
+
+<div class="story" id="full">
+<div class="side" aria-hidden="true"><div class="panel" id="panel" data-step="question">
+<div class="pk mono"><span>Annual GPU compute</span><span>by Coach adoption</span></div>
+<div class="bars"><div class="brow r20"><span class="ba mono">20%</span><div class="btrack"><span class="seg t1" style="width:0.59%"></span><span class="seg t2" style="width:3.68%"></span><span class="seg t3" style="width:18.53%"></span></div><span class="bt mono"><b>$1.55M</b> · 43 H100s</span></div><div class="brow r50"><span class="ba mono">50%</span><div class="btrack"><span class="seg t1" style="width:0.59%"></span><span class="seg t2" style="width:3.68%"></span><span class="seg t3" style="width:46.47%"></span><span class="whisk" style="left:27.79%;width:69.12%"></span></div><span class="bt mono"><b>$3.45M</b> · 107 H100s</span></div><div class="brow r80"><span class="ba mono">80%</span><div class="btrack"><span class="seg t1" style="width:0.59%"></span><span class="seg t2" style="width:3.68%"></span><span class="seg t3" style="width:74.26%"></span></div><span class="bt mono"><b>$5.34M</b> · 172 H100s</span></div></div>
+<div class="legend mono"><span><i class="k1"></i>Sensor analytics</span><span><i class="k2"></i>Proactive insights</span><span><i class="k3"></i>Coach chat</span></div>
+<div class="ro"><div class="rob" data-for="question"><div class="big">3.5M</div><p>Whoop members. An AI coach comes with every plan, including the $199 One plan.</p><p class="q">What does it cost as more of them use it?</p></div><div class="rob" data-for="whoop"><div class="plans"><div><b>One</b><span>Sleep, strain, recovery, coaching</span><em>$199</em></div><div><b>Peak</b><span>Adds healthspan and health alerts</span><em>$239</em></div><div><b>Life</b><span>Adds ECG and blood pressure</span><em>$359</em></div></div><p class="q">A yearly membership with the strap included. The AI coach comes with all three.</p></div><div class="rob" data-for="method"><div class="formula">GPU-sec = input tokens × calls ÷ prefill speed + output tokens ÷ decode speed</div><div class="pair"><div><b>1.06</b><span>H100-seconds per Coach message</span></div><div><b>0.001</b><span>per recovery score</span></div></div></div><div class="rob" data-for="assumptions"><div class="tiers"><div><i class="k1"></i><b>Sensor analytics</b><span>All members · 50 a day · A100</span></div><div><i class="k2"></i><b>Proactive insights</b><span>60% of members · 5 a day · A100</span></div><div><i class="k3"></i><b>Coach chat</b><span>20 to 80% adoption · 2 messages a day · H100</span></div></div></div><div class="rob" data-for="answer"><div class="big">$3.45M</div><p>a year of GPU compute at 50% adoption, about 107 H100s at peak.</p><div class="pair"><div><b>92%</b><span>of it is Coach chat</span></div><div><b>$2.58</b><span>per member a year at API prices</span></div></div></div><div class="rob" data-for="sensitivity"><div class="big">$1.6M to $6.3M</div><p>Coach chat at 50% adoption when each driver moves up or down by half.</p><p class="q">Halving throughput doubles the bill. Doubling it saves far less.</p></div><div class="rob" data-for="update"><div class="pair"><div><b>+29%</b><span>GPU spend after the move to GPT-5.1</span></div><div><b>−16%</b><span>API cost per Coach message</span></div></div><p>Tool calls and longer answers add compute. Better pricing and caching cut the bill.</p></div><div class="rob" data-for="recommendation"><div class="cmp"><div class="cl">Coach chat</div>
+<div class="cb"><span class="mono">API</span><i style="width:100%"></i><b>$6.6M</b></div>
+<div class="cb"><span class="mono">Self-host</span><i class="lt" style="width:48%"></i><b>$3.2M</b></div>
+<div class="cv">2.1× premium. <b>Keep on the API.</b></div></div>
+<div class="cmp"><div class="cl">Proactive insights</div>
+<div class="cb"><span class="mono">API</span><i style="width:36%"></i><b>$2.4M</b></div>
+<div class="cb"><span class="mono">Self-host</span><i class="lt" style="width:3.8%"></i><b>$0.25M</b></div>
+<div class="cv">About 10×. <b>Self-host first.</b></div></div></div><div class="rob" data-for="caveats"><p>Whoop pays OpenAI per token. The GPU numbers are the implied demand on whoever serves the model.</p><p class="q">Engagement and peak load are my assumptions, not disclosed data.</p></div></div>
+</div></div>
+<div class="chs">
+<div class="mchart panel" data-step="answer" aria-label="Annual GPU compute: $1.55M at 20% Coach adoption, $3.45M at 50%, $5.34M at 80%. Coach chat is most of it." role="img"><div class="pk mono"><span>Annual GPU compute</span><span>by Coach adoption</span></div><div class="bars"><div class="brow r20"><span class="ba mono">20%</span><div class="btrack"><span class="seg t1" style="width:0.59%"></span><span class="seg t2" style="width:3.68%"></span><span class="seg t3" style="width:18.53%"></span></div><span class="bt mono"><b>$1.55M</b> · 43 H100s</span></div><div class="brow r50"><span class="ba mono">50%</span><div class="btrack"><span class="seg t1" style="width:0.59%"></span><span class="seg t2" style="width:3.68%"></span><span class="seg t3" style="width:46.47%"></span><span class="whisk" style="left:27.79%;width:69.12%"></span></div><span class="bt mono"><b>$3.45M</b> · 107 H100s</span></div><div class="brow r80"><span class="ba mono">80%</span><div class="btrack"><span class="seg t1" style="width:0.59%"></span><span class="seg t2" style="width:3.68%"></span><span class="seg t3" style="width:74.26%"></span></div><span class="bt mono"><b>$5.34M</b> · 172 H100s</span></div></div><div class="legend mono"><span><i class="k1"></i>Sensor analytics</span><span><i class="k2"></i>Proactive insights</span><span><i class="k3"></i>Coach chat</span></div></div>
+<section class="ch" id="question" data-step="question">
+<div class="label">01 · The question</div>
+<h3 class="cht">What does an AI coach cost to run?</h3>
+<p class="take">Whoop now includes an AI coach in every membership. I wanted to know what that costs as more of its 3.5M members use it, and where the compute should go.</p>
+<div class="roi"><div class="big">3.5M</div><p>Whoop members. An AI coach comes with every plan, including the $199 One plan.</p><p class="q">What does it cost as more of them use it?</p></div>
+
+<p>Whoop Coach launched on GPT-4 in 2023 and now runs on GPT-5.1. Coaching is included in every plan, including the $199 One plan, so every extra message is a cost Whoop absorbs, not revenue.</p>
+<p>I sized three kinds of AI work on the platform, from 20% to 80% of members using Coach, and turned the result into a build-or-buy call.</p>
+</section>
+<section class="ch" id="whoop" data-step="whoop">
+<div class="label">02 · What Whoop does</div>
+<h3 class="cht">A screenless strap, sold as a membership</h3>
+<p class="take">Whoop makes a wrist strap with no screen that tracks your body around the clock. It sells it as a yearly membership, not as a device.</p>
+<div class="roi"><div class="plans"><div><b>One</b><span>Sleep, strain, recovery, coaching</span><em>$199</em></div><div><b>Peak</b><span>Adds healthspan and health alerts</span><em>$239</em></div><div><b>Life</b><span>Adds ECG and blood pressure</span><em>$359</em></div></div><p class="q">A yearly membership with the strap included. The AI coach comes with all three.</p></div>
+
+<ul><li><b>What it tracks:</b> sleep, strain (how hard your day and workouts were), a recovery score each morning based on heart rate variability and resting heart rate, stress, and VO2 max.</li>
+<li><b>How it makes money:</b> memberships. The strap comes with the plan. One is $199 a year, Peak is $239 (adds healthspan tracking and health alerts), and Life is $359 (adds the medical-grade WHOOP MG with ECG and blood pressure insights).</li>
+<li><b>Where AI fits:</b> Whoop Coach is a chat assistant that answers questions using your own data. It launched on GPT-4 in 2023 and now runs on GPT-5.1. Whoop also sends proactive check-ins and daily insights, and in May 2026 added on-demand clinician access and more AI features.</li>
+<li><b>Who uses it:</b> more than 3 million members as of July 2026, from pro athletes to people who just want to sleep better.</li></ul>
+<p><b>Why that matters here:</b> the coach is included in every plan, so every message is paid for out of a fixed membership fee. More engagement means more cost, not more revenue.</p>
+</section>
+<section class="ch" id="method" data-step="method">
+<div class="label">03 · How the model works</div>
+<h3 class="cht">From tokens to GPUs, one step at a time</h3>
+<p class="take">A Python pipeline reads every input from one CSV and walks the math step by step. For chat, cost comes from token counts and measured throughput, not a guess.</p>
+<div class="roi"><div class="formula">GPU-sec = input tokens × calls ÷ prefill speed + output tokens ÷ decode speed</div><div class="pair"><div><b>1.06</b><span>H100-seconds per Coach message</span></div><div><b>0.001</b><span>per recovery score</span></div></div></div>
+
+<ol><li>GPU-seconds per inference</li><li>Inferences per day</li><li>GPU-hours per day, first as demand, then as provisioned capacity after utilization</li><li>GPU-hours per year and annual cost</li><li>Peak GPUs</li></ol>
+<p>A Coach message (3,000 tokens in across 1.57 model calls, 325 out) works out to about <b>1.06 H100-seconds</b>. A recovery-score calculation is about 0.001.</p>
+<p>The two AI tiers also get a cross-check at OpenAI's list prices, since that's what Whoop actually pays. The script is <code>whoop_gpu_model.py</code> and the inputs live in <code>assumptions.csv</code>, each with its source or rationale.</p>
+</section>
+<section class="ch" id="assumptions" data-step="assumptions">
+<div class="label">04 · The assumptions</div>
+<h3 class="cht">Three tiers of AI work</h3>
+<p class="take">Each tier gets its own users, volume, cost per call and hardware, because they behave very differently.</p>
+<div class="roi"><div class="tiers"><div><i class="k1"></i><b>Sensor analytics</b><span>All members · 50 a day · A100</span></div><div><i class="k2"></i><b>Proactive insights</b><span>60% of members · 5 a day · A100</span></div><div><i class="k3"></i><b>Coach chat</b><span>20 to 80% adoption · 2 messages a day · H100</span></div></div></div>
+<table class="t"><thead><tr><th>TIER</th><th>USERS</th><th>PER DAY</th><th>GPU-SEC</th><th>GPU · USE</th></tr></thead><tbody><tr><td>Sensor analytics<br><span class="sm">recovery, strain, sleep, workouts</span></td><td>All 3.5M</td><td>50</td><td>0.001</td><td>A100 · 85%</td></tr><tr><td>Proactive insights<br><span class="sm">check-ins, daily insights</span></td><td>60%</td><td>5</td><td>0.10</td><td>A100 · 85%</td></tr><tr><td>Coach chat<br><span class="sm">GPT-5.1</span></td><td>20 / 50 / 80%</td><td>2 msgs × 1.57 calls</td><td>1.06</td><td>H100 · 50%</td></tr></tbody></table>
+<ul><li><b>Members:</b> 3.5M. Whoop passed 3M in July 2026, rounded up for growth.</li>
+<li><b>Throughput proxy:</b> GPT-5.1's size and hardware aren't public, so I used Llama 3.3 70B on an H100 (773 tokens a second per GPU at 72 per user).</li>
+<li><b>GPU prices:</b> dedicated-cloud medians (A100 $2.00 an hour, H100 $4.19) as the base case, hyperscaler medians ($3.67 and $7.89) as the high case.</li>
+<li><b>API check:</b> GPT-5.1 list prices for Coach, GPT-5 mini ($0.25 in, $2 out per million tokens) for proactive insights.</li></ul>
+</section>
+<section class="ch" id="answer" data-step="answer">
+<div class="label">05 · The answer</div>
+<h3 class="cht">About $3.4M a year, and chat is almost all of it</h3>
+<p class="take">Sensor analytics and proactive insights barely move with adoption. Coach chat scales with it and makes up 92% of the compute.</p>
+<div class="roi"><div class="big">$3.45M</div><p>a year of GPU compute at 50% adoption, about 107 H100s at peak.</p><div class="pair"><div><b>92%</b><span>of it is Coach chat</span></div><div><b>$2.58</b><span>per member a year at API prices</span></div></div></div>
+<table class="t"><thead><tr><th>ADOPTION</th><th>COACH</th><th>TOTAL</th><th>HYPERSCALER</th><th>PEAK H100s</th><th>ON API</th></tr></thead><tbody><tr><td>20%</td><td>$1.26M</td><td><b>$1.55M</b></td><td>$2.91M</td><td>43</td><td>$5.06M</td></tr><tr><td>50%</td><td>$3.16M</td><td><b>$3.45M</b></td><td>$6.48M</td><td>107</td><td>$9.02M</td></tr><tr><td>80%</td><td>$5.05M</td><td><b>$5.34M</b></td><td>$10.05M</td><td>172</td><td>$12.98M</td></tr></tbody></table>
+<p>Tiers 1 and 2 stay flat at about $0.04M and $0.25M a year.</p>
+<ul><li><b>Per member (50% adoption):</b> $0.99 a year self-hosted, or $2.58 at API prices, about 1.3% of the $199 plan.</li>
+<li><b>Per active Coach user:</b> about $3.77 a year in API fees, roughly half a cent per message.</li>
+<li><b>Headroom:</b> Coach alone would only reach 10% of the plan price at about 10.6 messages per user a day, against the assumed 2.</li></ul>
+</section>
+<section class="ch" id="sensitivity" data-step="sensitivity">
+<div class="label">06 · What moves the number</div>
+<h3 class="cht">Engagement drives the bill. Efficiency protects it.</h3>
+<p class="take">I moved each Coach driver up and down by 50% at 50% adoption to see which ones matter.</p>
+<div class="roi"><div class="big">$1.6M to $6.3M</div><p>Coach chat at 50% adoption when each driver moves up or down by half.</p><p class="q">Halving throughput doubles the bill. Doubling it saves far less.</p></div>
+<table class="t"><thead><tr><th>DRIVER</th><th>RANGE</th><th>NOTE</th></tr></thead><tbody><tr><td>Messages per user a day</td><td>$1.6M to $4.7M</td><td>Largest even swing</td></tr><tr><td>Throughput</td><td>$2.1M to $6.3M</td><td>Halving it doubles cost</td></tr><tr><td>Utilization</td><td>$2.1M to $6.3M</td><td>Same shape as throughput</td></tr><tr><td>Input tokens</td><td>$2.2M to $4.1M</td><td></td></tr><tr><td>Output tokens</td><td>$2.5M to $3.8M</td><td></td></tr></tbody></table>
+<p>The practical read: losing efficiency hurts far more than gaining it helps. That makes serving speed and GPU utilization the things to protect as usage grows.</p>
+</section>
+<section class="ch" id="update" data-step="update">
+<div class="label">07 · The GPT-5.1 update</div>
+<h3 class="cht">What changed when Coach switched models</h3>
+<p class="take">Whoop's engineering blog (December 2025) says chat moved from GPT-4.1 to GPT-5.1 for all members. I updated the model to match.</p>
+<div class="roi"><div class="pair"><div><b>+29%</b><span>GPU spend after the move to GPT-5.1</span></div><div><b>−16%</b><span>API cost per Coach message</span></div></div><p>Tool calls and longer answers add compute. Better pricing and caching cut the bill.</p></div>
+
+<ul><li><b>Tool calls:</b> 56.6% of Coach answers pull data through tool calls, which costs a second model pass. Input tokens are scaled by 1.57.</li>
+<li><b>Longer answers:</b> the average response is 244 words (was 148), so output went from 300 to 325 tokens.</li>
+<li><b>New pricing and caching:</b> GPT-5.1 at $1.25 in and $10 out per million tokens, with a 75% cache hit share.</li></ul>
+<p><b>Net effect:</b> GPU spend at 50% rose 29% ($2.67M to $3.45M), while API cost per Coach message fell 16%.</p>
+<p><b>Sanity check:</b> the model implies a 31% cost drop per message from the switch. Whoop reported 42%, so if anything the model is conservative on caching.</p>
+</section>
+<section class="ch" id="recommendation" data-step="recommendation">
+<div class="label">08 · Recommendation</div>
+<h3 class="cht">Split the hardware, and buy before you build</h3>
+<p class="take">Each tier has a different answer, so the call is per tier, not one platform decision.</p>
+<div class="roi"><div class="cmp"><div class="cl">Coach chat</div>
+<div class="cb"><span class="mono">API</span><i style="width:100%"></i><b>$6.6M</b></div>
+<div class="cb"><span class="mono">Self-host</span><i class="lt" style="width:48%"></i><b>$3.2M</b></div>
+<div class="cv">2.1× premium. <b>Keep on the API.</b></div></div>
+<div class="cmp"><div class="cl">Proactive insights</div>
+<div class="cb"><span class="mono">API</span><i style="width:36%"></i><b>$2.4M</b></div>
+<div class="cb"><span class="mono">Self-host</span><i class="lt" style="width:3.8%"></i><b>$0.25M</b></div>
+<div class="cv">About 10×. <b>Self-host first.</b></div></div></div>
+
+<ul><li><b>Split the hardware by tier.</b> Run analytics and proactive insights as batch jobs on cheaper A100s, or even CPUs, at about 85% utilization. Keep H100-class GPUs for real-time chat, the only tier where adoption moves the bill.</li>
+<li><b>Keep Coach on the API.</b> At 50% adoption it costs about $6.6M a year through OpenAI versus about $3.2M of raw GPU time. That 2.1× premium pays for not running a frontier model team.</li>
+<li><b>Self-host the proactive tier first.</b> About $2.4M a year at GPT-5 mini prices versus about $0.25M self-hosted, roughly 10×. Short, templated outputs are well within reach of a small open model.</li>
+<li><b>Cost levers for chat:</b> keep prompts cache-friendly (input is about 15× output per message), send simple questions to a smaller model, and autoscale around the morning peak.</li></ul>
+</section>
+<section class="ch" id="caveats" data-step="caveats">
+<div class="label">09 · Caveats</div>
+<h3 class="cht">Where the model could be wrong</h3>
+<p class="take">These are the places I would push on first with real data.</p>
+<div class="roi"><p>Whoop pays OpenAI per token. The GPU numbers are the implied demand on whoever serves the model.</p><p class="q">Engagement and peak load are my assumptions, not disclosed data.</p></div>
+
+<ul><li>Whoop doesn't rent GPUs for Coach. It pays OpenAI per token. The GPU figures are the implied demand on whoever serves the model, and the API column uses list prices (negotiated rates would be lower).</li>
+<li>GPU-seconds per message rest on a 70B-class proxy. Whoop sees 131 tokens a second per user, faster than the proxy's 72, which could mean fewer users per GPU or newer hardware.</li>
+<li>Whoop hasn't said which model powers proactive features. Sensor analytics may run largely on CPU or on the device, so its GPU cost is an upper bound.</li>
+<li>Engagement, messages per day and the peak factor are assumptions, not disclosed data.</li></ul>
+</section>
+</div>
+</div>
+
+<div class="narrow" style="margin-top:24px">
+<details class="deep" id="sources"><summary><span><span class="label">Receipts</span><span class="dt">Sources (12)</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="deepb"><table class="t"><thead><tr><th>SOURCE</th><th>WHAT IT GAVE ME</th></tr></thead><tbody><tr><td><a href="https://engineering.prod.whoop.com/gpt-5-1-whoop-results/" target="_blank" rel="noopener">We Shipped GPT-5.1 in a Week (Whoop Engineering, Dec 2025)</a></td><td>Coach model switch, tool-call share, answer length, cache hit rates, per-message cost drop</td></tr><tr><td><a href="https://www.whoop.com/us/en/press-center/whoop-expands-health-platform-with-on-demand-clinician-access-and-new-ai-features/" target="_blank" rel="noopener">WHOOP Expands Health Platform with New AI Features (May 2026)</a></td><td>Current AI features by tier</td></tr><tr><td><a href="https://www.whoop.com/us/en/thelocker/2026-whats-new/" target="_blank" rel="noopener">What's new at WHOOP, 2026</a></td><td>Proactive insights and check-ins</td></tr><tr><td><a href="https://newshub.medianet.com.au/2026/07/whoop-names-dirk-jan-dj-van-hameren-chief-marketing-officer-as-member-base-surpasses-3-million/161167/" target="_blank" rel="noopener">Whoop member base surpasses 3 million</a></td><td>Member count</td></tr><tr><td><a href="https://whoop.com/thelocker/introducing-whoop-coach-powered-by-openai" target="_blank" rel="noopener">Introducing WHOOP Coach, powered by OpenAI (2023)</a></td><td>Coach launch on GPT-4</td></tr><tr><td><a href="https://developers.openai.com/docs/models/gpt-5.1" target="_blank" rel="noopener">GPT-5.1 model and pricing (OpenAI)</a></td><td>API prices for the cross-check</td></tr><tr><td><a href="https://www.cloudzero.com/blog/cloud-gpu-pricing/" target="_blank" rel="noopener">Cloud GPU Pricing Guide (CloudZero)</a></td><td>Dedicated and hyperscaler GPU prices</td></tr><tr><td><a href="https://inferencex.semianalysis.com/compare/llama-3-3-70b-h100-vs-h200" target="_blank" rel="noopener">Llama 3.3 70B, H100 vs H200 (SemiAnalysis InferenceX)</a></td><td>Throughput proxy per GPU</td></tr><tr><td><a href="https://www.generalcompute.com/blog/generalcompute-vs-vllm-throughput-latency-and-cost-benchmarks" target="_blank" rel="noopener">vLLM vs GeneralCompute benchmarks</a></td><td>Throughput and latency benchmarks</td></tr><tr><td><a href="https://www.hyperstack.cloud/technical-resources/performance-benchmarks/llm-inference-benchmark-comparing-nvidia-a100-nvlink-vs-nvidia-h100-sxm" target="_blank" rel="noopener">A100 vs H100 inference (Hyperstack)</a></td><td>A100 versus H100 throughput</td></tr><tr><td><a href="https://recurdash.com/subscription-pricing/whoop" target="_blank" rel="noopener">WHOOP pricing (RecurDash, checked Oct 2026)</a></td><td>Plan prices, including the $199 One plan</td></tr><tr><td><a href="https://www.whoop.com/us/en/thelocker/which-membership-is-right-for-you/" target="_blank" rel="noopener">Which WHOOP membership is right for you (whoop.com)</a></td><td>What each membership tier includes</td></tr></tbody></table></div></details>
+<!-- <section class="sec rv"><div class="label">What this shows</div><div><p>I can size an AI product from first principles and turn the number into a build-or-buy call.</p></div></section> -->
+<div class="author"><span class="mono-av" aria-hidden="true">H</span><div><b>Harsh Rao</b><p>Ex-Akamai software engineer, now an MBA candidate at Carnegie Mellon's Tepper School. I spent four years building cloud and GPU products, so I like knowing what AI actually costs to run.</p><p style="margin-top:8px"><a href="index.html">See my other work →</a> · <a href="https://calendar.app.google/qdVcu8KmKcEHwFSH9" target="_blank" rel="noopener">Grab 15 minutes ↗</a></p></div></div>
+<div class="next"><a href="toast.html"><span class="label">Previous</span><span class="nt">← Toast Teardown</span></a><a href="tax-rag.html" style="text-align:right"><span class="label">Next case study</span><span class="nt">India Tax Law RAG →</span></a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© HARSH RAO 2026</span><a href="mailto:harshsh2@tepper.cmu.edu">harshsh2@tepper.cmu.edu</a></div></footer>
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('#jump a'));
+  var bar = document.getElementById('jump'), panel = document.getElementById('panel');
+  var chs = [].slice.call(document.querySelectorAll('.ch')), ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var line = innerHeight * 0.45, active = null, step = 'question';
+      chs.forEach(function (c) { if (c.getBoundingClientRect().top < line) { active = c.id; step = c.dataset.step; } });
+      var s = document.getElementById('sources');
+      if (s.getBoundingClientRect().top < line) active = 'sources';
+      panel.dataset.step = step;
+      links.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + active;
+        if (on && !a.classList.contains('on')) { a.classList.add('on'); bar.scrollTo({ left: a.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - 24, behavior: 'smooth' }); }
+        if (!on) a.classList.remove('on');
+      });
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  document.querySelectorAll('a[href="#sources"]').forEach(function (a) { a.addEventListener('click', function () { document.getElementById('sources').open = true; }); });
+})();
+</script>
+</body>
+</html>

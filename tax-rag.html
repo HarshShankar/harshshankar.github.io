@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Tax Law RAG · Harsh Rao</title>
+<meta name="description" content="Old regime or new? An assistant that does the math exactly and explains it with sources.">
+<meta property="og:title" content="India Tax Law RAG · Harsh Rao">
+<meta property="og:description" content="Old regime or new? An assistant that does the math exactly and explains it with sources.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Cpath d='M20 16v32M44 16v32M20 32h24' stroke='%23D7FF3A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<div class="wrap"><header class="top"><a href="index.html#work">← Back to portfolio</a><a href="mailto:harshsh2@tepper.cmu.edu">Email me ↗</a></header></div>
+<main>
+<div class="wrap" style="padding-top:40px">
+<div class="label">Side build · AI · Personal</div>
+<h1>India Tax Law RAG</h1>
+<p class="sub">Old regime or new? An assistant that does the math exactly and explains it with sources.</p>
+<div class="meta"><div><span class="label">Type</span>Personal build</div><div><span class="label">Stack</span>Flask, vanilla JS, Gemini</div><div><span class="label">Parts</span>Tax calculator and RAG assistant</div><div><span class="label">Code</span>Public on GitHub</div></div>
+<div class="hero" style="background:#ECE6FF;flex-direction:column;align-items:stretch;justify-content:center;gap:12px" aria-hidden="true">
+<div style="align-self:flex-end;background:#4B2FC4;color:#fff;border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:15px">Old regime or new regime for me?</div>
+<div class="mono" style="display:flex;gap:6px;font-size:11px;color:#4B2FC4"><span style="background:#fff;border-radius:6px;padding:4px 8px">§115BAC</span><span style="background:#fff;border-radius:6px;padding:4px 8px">§87A</span><span style="background:#fff;border-radius:6px;padding:4px 8px">§80C</span></div>
+<div style="background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:420px">
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:84px">New regime</span><span style="flex:1;height:10px;border-radius:5px;background:#4B2FC4"></span></div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;margin-top:8px"><span style="width:84px">Old regime</span><span style="width:62%;height:10px;border-radius:5px;background:#B9A9F2"></span></div>
+<div style="font-size:12px;color:#555;margin-top:10px">Both computed exactly, with the sections the answer rests on.</div></div></div>
+</div>
+<div class="narrow" style="margin-top:56px">
+<section class="sec rv"><div class="label">Problem</div><div><p>Every year, Indian taxpayers choose between the old and new tax regimes. The right answer depends on salary, deductions, home loans, RSUs and capital gains, and the rules keep changing. A general chatbot can explain the rules, but it shouldn't be trusted to do the math.</p></div></section><section class="sec rv"><div class="label">Design choice</div><div><p>I split the job in two. A <b>deterministic calculator</b> handles the numbers: slabs, the standard deduction, the Section 87A rebate, cess, deductions like 80C and 80D, and capital gains.</p><p>A <b>RAG assistant</b> handles the explanations. It pulls the relevant rules from a local knowledge base and cites them in its answer.</p></div></section><section class="sec rv"><div class="label">What it does</div><div><ul><li>Compares both regimes side by side for FY 2025-26 and FY 2026-27.</li><li>Covers ESOPs and RSUs, foreign income tax credits, and capital gains exemptions.</li><li>Suggests tax-saving moves for the user's income bracket.</li><li>Keeps the calculator working offline, even without an API key.</li></ul></div></section><section class="sec rv"><div class="label">How it evolved</div><div><p>I first built it to learn RAG end to end with LangChain, ChromaDB and Llama 3.1. The current version runs on Flask and Gemini, with a simpler local knowledge base and unit tests for the calculator.</p></div></section>
+<section class="sec rv"><div class="label">Key numbers</div><div class="stats"><div class="stat"><strong>2</strong><span>regimes compared side by side</span></div><div class="stat"><strong>11</strong><span>deductions and exemptions covered</span></div><div class="stat"><strong>0</strong><span>API keys needed for the calculator</span></div></div></section>
+<section class="sec rv"><div class="label">What this shows</div><div><p>Knowing where a model should and shouldn't be trusted is a product decision. Here the model explains and the code calculates.</p></div></section>
+<section class="sec rv"><div class="label">Go deeper</div><div class="links"><a class="btn dark" href="https://github.com/HarshShankar/indian-tax-rag" target="_blank" rel="noopener">View the code on GitHub ↗</a></div></section>
+<div class="next"><a href="index.html#work"><span class="label">Back</span><span class="nt">All work</span></a><a href="gpu-instances.html" style="text-align:right"><span class="label">Next case study</span><span class="nt">GPU Instances →</span></a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© HARSH RAO 2026</span><a href="mailto:harshsh2@tepper.cmu.edu">harshsh2@tepper.cmu.edu</a></div></footer>
+</body>
+</html>
