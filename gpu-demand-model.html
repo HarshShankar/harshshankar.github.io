@@ -6,7 +6,7 @@
 <title>GPU Demand Model · Harsh Rao</title>
 <meta name="description" content="How much compute does AI coaching on Whoop actually need? A first-principles sizing in Python, and a build-or-buy call per tier.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://harshshankar.github.io/gpu-demand-model.html">
+<meta property="og:url" content="https://harshshankar.github.io/gpu-demand-model">
 <meta property="og:title" content="GPU Demand Model: what Whoop's AI coach costs to run">
 <meta property="og:description" content="How much compute does AI coaching on Whoop actually need? A first-principles sizing in Python, and a build-or-buy call per tier.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Cpath d='M20 16v32M44 16v32M20 32h24' stroke='%23D7FF3A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -93,7 +93,7 @@ details.deep summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
-<div class="wrap"><header class="top"><a href="index.html">← Harsh Rao · Portfolio</a><a href="mailto:harshsh2@tepper.cmu.edu">Email me ↗</a></header></div>
+<div class="wrap"><header class="top"><a href="/">← Harsh Rao · Portfolio</a><a href="mailto:harshsh2@tepper.cmu.edu">Email me ↗</a></header></div>
 <main>
 <div class="wrap" style="padding-top:40px">
 <div class="label">Side build · Market sizing · 2026</div>
@@ -231,9 +231,9 @@ details.deep summary::-webkit-details-marker{display:none}
 
 <div class="narrow" style="margin-top:24px">
 <details class="deep" id="sources"><summary><span><span class="label">Receipts</span><span class="dt">Sources (12)</span></span><span class="chev" aria-hidden="true">+</span></summary><div class="deepb"><table class="t"><thead><tr><th>SOURCE</th><th>WHAT IT GAVE ME</th></tr></thead><tbody><tr><td><a href="https://engineering.prod.whoop.com/gpt-5-1-whoop-results/" target="_blank" rel="noopener">We Shipped GPT-5.1 in a Week (Whoop Engineering, Dec 2025)</a></td><td>Coach model switch, tool-call share, answer length, cache hit rates, per-message cost drop</td></tr><tr><td><a href="https://www.whoop.com/us/en/press-center/whoop-expands-health-platform-with-on-demand-clinician-access-and-new-ai-features/" target="_blank" rel="noopener">WHOOP Expands Health Platform with New AI Features (May 2026)</a></td><td>Current AI features by tier</td></tr><tr><td><a href="https://www.whoop.com/us/en/thelocker/2026-whats-new/" target="_blank" rel="noopener">What's new at WHOOP, 2026</a></td><td>Proactive insights and check-ins</td></tr><tr><td><a href="https://newshub.medianet.com.au/2026/07/whoop-names-dirk-jan-dj-van-hameren-chief-marketing-officer-as-member-base-surpasses-3-million/161167/" target="_blank" rel="noopener">Whoop member base surpasses 3 million</a></td><td>Member count</td></tr><tr><td><a href="https://whoop.com/thelocker/introducing-whoop-coach-powered-by-openai" target="_blank" rel="noopener">Introducing WHOOP Coach, powered by OpenAI (2023)</a></td><td>Coach launch on GPT-4</td></tr><tr><td><a href="https://developers.openai.com/docs/models/gpt-5.1" target="_blank" rel="noopener">GPT-5.1 model and pricing (OpenAI)</a></td><td>API prices for the cross-check</td></tr><tr><td><a href="https://www.cloudzero.com/blog/cloud-gpu-pricing/" target="_blank" rel="noopener">Cloud GPU Pricing Guide (CloudZero)</a></td><td>Dedicated and hyperscaler GPU prices</td></tr><tr><td><a href="https://inferencex.semianalysis.com/compare/llama-3-3-70b-h100-vs-h200" target="_blank" rel="noopener">Llama 3.3 70B, H100 vs H200 (SemiAnalysis InferenceX)</a></td><td>Throughput proxy per GPU</td></tr><tr><td><a href="https://www.generalcompute.com/blog/generalcompute-vs-vllm-throughput-latency-and-cost-benchmarks" target="_blank" rel="noopener">vLLM vs GeneralCompute benchmarks</a></td><td>Throughput and latency benchmarks</td></tr><tr><td><a href="https://www.hyperstack.cloud/technical-resources/performance-benchmarks/llm-inference-benchmark-comparing-nvidia-a100-nvlink-vs-nvidia-h100-sxm" target="_blank" rel="noopener">A100 vs H100 inference (Hyperstack)</a></td><td>A100 versus H100 throughput</td></tr><tr><td><a href="https://recurdash.com/subscription-pricing/whoop" target="_blank" rel="noopener">WHOOP pricing (RecurDash, checked Oct 2026)</a></td><td>Plan prices, including the $199 One plan</td></tr><tr><td><a href="https://www.whoop.com/us/en/thelocker/which-membership-is-right-for-you/" target="_blank" rel="noopener">Which WHOOP membership is right for you (whoop.com)</a></td><td>What each membership tier includes</td></tr></tbody></table></div></details>
-<!-- <section class="sec rv"><div class="label">What this shows</div><div><p>I can size an AI product from first principles and turn the number into a build-or-buy call.</p></div></section> -->
-<div class="author"><span class="mono-av" aria-hidden="true">H</span><div><b>Harsh Rao</b><p>Ex-Akamai software engineer, now an MBA candidate at Carnegie Mellon's Tepper School. I spent four years building cloud and GPU products, so I like knowing what AI actually costs to run.</p><p style="margin-top:8px"><a href="index.html">See my other work →</a> · <a href="https://calendar.app.google/qdVcu8KmKcEHwFSH9" target="_blank" rel="noopener">Grab 15 minutes ↗</a></p></div></div>
-<div class="next"><a href="toast.html"><span class="label">Previous</span><span class="nt">← Toast Teardown</span></a><a href="tax-rag.html" style="text-align:right"><span class="label">Next case study</span><span class="nt">India Tax Law RAG →</span></a></div>
+
+<div class="author"><span class="mono-av" aria-hidden="true">H</span><div><b>Harsh Rao</b><p>Ex-Akamai software engineer, now an MBA candidate at Carnegie Mellon's Tepper School. I spent four years building cloud and GPU products, so I like knowing what AI actually costs to run.</p><p style="margin-top:8px"><a href="/">See my other work →</a> · <a href="https://calendar.app.google/qdVcu8KmKcEHwFSH9" target="_blank" rel="noopener">Grab 15 minutes ↗</a></p></div></div>
+<div class="next"><a href="toast"><span class="label">Previous</span><span class="nt">← Toast Teardown</span></a><a href="tax-rag" style="text-align:right"><span class="label">Next case study</span><span class="nt">India Tax Law RAG →</span></a></div>
 </div>
 </main>
 <footer><div class="wrap"><span>© HARSH RAO 2026</span><a href="mailto:harshsh2@tepper.cmu.edu">harshsh2@tepper.cmu.edu</a></div></footer>
@@ -262,5 +262,6 @@ details.deep summary::-webkit-details-marker{display:none}
   document.querySelectorAll('a[href="#sources"]').forEach(function (a) { a.addEventListener('click', function () { document.getElementById('sources').open = true; }); });
 })();
 </script>
+<script src="/site.js" defer></script>
 </body>
 </html>

@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="case.css">
 </head>
 <body>
-<div class="wrap"><header class="top"><a href="index.html#work">← Back to portfolio</a><a href="mailto:harshsh2@tepper.cmu.edu">Email me ↗</a></header></div>
+<div class="wrap"><header class="top"><a href="/#work">← Back to portfolio</a><a href="mailto:harshsh2@tepper.cmu.edu">Email me ↗</a></header></div>
 <main>
 <div class="wrap" style="padding-top:40px">
 <div class="label">Case study · Akamai · Datacenter ops</div>
 <h1>Field Technician Portal</h1>
 <p class="sub">A faster tool for people working in hot server rooms.</p>
-<div class="meta"><div><span class="label">Role</span>Engineer, drove parts of the redesign</div><div><span class="label">Users</span>Datacenter field technicians</div><div><span class="label">Built</span>Shorter click paths, caching, batched checks</div><div><span class="label">Outcome</span>+42% technician productivity</div></div>
+<div class="meta"><div><span class="label">Role</span>Software engineer, drove parts of the redesign</div><div><span class="label">Users</span>Technicians across ~1,300 datacenter sites</div><div><span class="label">Built</span>Fewer steps, caching, batched checks</div><div><span class="label">Outcome</span>+42% technician productivity</div></div>
 <div class="hero" style="background:#FFEDE1" aria-hidden="true"><div style="width:min(440px,92%);background:#fff;border-radius:12px;padding:20px;box-shadow:0 24px 50px rgba(232,89,12,.18)">
 <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:600">Rack R-12 · Hardware check</span><span class="mono" style="font-size:11px;color:#C2410C">BATCHED</span></div>
 <div class="mono" style="margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:12px">
@@ -29,13 +29,13 @@
 <div style="margin-top:14px;height:6px;border-radius:3px;background:#F1E3D9"><div style="width:75%;height:6px;border-radius:3px;background:#E8590C"></div></div></div></div>
 </div>
 <div class="narrow" style="margin-top:56px">
-<section class="sec rv"><div class="label">Problem</div><div><p>Field technicians visit Akamai's datacenter sites to schedule hardware tests and pull the data they need for each visit. They work in hot server rooms where speed matters.</p><p>The old portal was slow. Most actions took <b>10–12 clicks</b>, and checking one rack's hardware took about <b>30 seconds</b>.</p></div></section><section class="sec rv"><div class="label">Root cause</div><div><p>The rack check made one call per server and waited on each one before moving on. The rest was navigation: too many screens between a technician and the one thing they came to do.</p></div></section><section class="sec rv"><div class="label">What I did</div><div><p>I didn't start the redesign, but I drove parts of it. I cut the click paths, cached the data technicians reuse during a visit, and rebuilt the hardware check to send one batched request and poll for results.</p></div></section>
-<section class="sec rv"><div class="label">Results</div><div class="stats"><div class="stat"><strong>+42%</strong><span>technician productivity</span></div><div class="stat"><strong>4×</strong><span>faster hardware checks</span></div><div class="stat"><strong>10–12</strong><span>clicks per action before</span></div></div></section>
-<section class="sec rv"><div class="label">What this shows</div><div><p>Good tooling starts with where the user is standing. For these users that was a hot server room, so every click and every second of waiting was the thing to fix.</p></div></section>
+<section class="sec rv"><div class="label">Problem</div><div><p>Field technicians across about 1,300 Akamai datacenter sites use an internal portal to schedule hardware tests and pull the data they need for each visit. They work in hot server rooms where speed matters.</p><p>The old portal was slow. Most actions took <b>10 to 12 clicks</b>, and checking one server or rack took about <b>30 seconds</b>.</p></div></section><section class="sec rv"><div class="label">What I saw</div><div><p>I shadowed technicians to see where the time went. Three things stood out: too many clicks, the services they used most were <b>buried several steps deep</b>, and once data finally loaded, it was too much at once.</p></div></section><section class="sec rv"><div class="label">Root cause</div><div><p>The hardware check made one call per server and waited on each before moving on. The rest was navigation: too many screens between a technician and the one thing they came to do.</p></div></section><section class="sec rv"><div class="label">What I did</div><div><p>I didn't start the redesign, but I started a few parts of it. I made the flows more intuitive, cut the steps by about <b>70%</b>, and cached the data technicians reuse during a visit.</p><p>I also rebuilt the hardware check to send <b>batched calls and poll</b> for results instead of waiting on one server at a time, which made it 4× faster.</p></div></section>
+<section class="sec rv"><div class="label">Results</div><div class="stats"><div class="stat"><strong>+42%</strong><span>technician productivity</span></div><div class="stat"><strong>70%</strong><span>fewer steps per task</span></div><div class="stat"><strong>4×</strong><span>faster hardware checks</span></div></div></section>
 
-<div class="next"><a href="index.html#work"><span class="label">Back</span><span class="nt">All work</span></a><a href="toast.html" style="text-align:right"><span class="label">Next case study</span><span class="nt">Toast Teardown →</span></a></div>
+<div class="next"><a href="/#work"><span class="label">Back</span><span class="nt">All work</span></a><a href="toast" style="text-align:right"><span class="label">Next case study</span><span class="nt">Toast Teardown →</span></a></div>
 </div>
 </main>
 <footer><div class="wrap"><span>© HARSH RAO 2026</span><a href="mailto:harshsh2@tepper.cmu.edu">harshsh2@tepper.cmu.edu</a></div></footer>
+<script src="/site.js" defer></script>
 </body>
 </html>
